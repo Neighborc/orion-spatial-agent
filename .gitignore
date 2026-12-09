@@ -1,0 +1,23 @@
+# data and outputs
+data/
+outputs/
+runs/
+*.ome.tif
+*.ome.tiff
+*.h5ad
+*.zarr/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# agent transcripts (may contain local paths)
+transcripts/
