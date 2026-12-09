@@ -27,6 +27,7 @@ An MCP server that exposes a spatial single-cell analysis pipeline for multiplex
   - 19 marker mean intensities: Hoechst, AF1 (autofluorescence), CD31, CD45, CD68, Argo550, CD4, FOXP3, CD8a, CD45RO, CD20, PD-L1, CD3e, CD163, E-cadherin, PD-1, Ki67, Pan-CK, SMA
   - position: `X_centroid`, `Y_centroid`
   - morphology: Area, Major/MinorAxisLength, Eccentricity, Solidity, Extent, Orientation
+- **CRC33 is split into two sections** (`CRC33_01`, `CRC33_02`): 41 tables for 40 patients. Treat them as one patient in any split.
 - **No cell-type labels.** Phenotyping by gating is part of the pipeline, and the gating thresholds are themselves an evaluated choice.
 - **v1 scope:** 3–4 slides of tables (~3 GB). The images are only needed for the stretch goal.
 
