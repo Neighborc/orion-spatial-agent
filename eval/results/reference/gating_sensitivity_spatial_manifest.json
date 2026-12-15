@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-14T21:26:14-0800",
+  "config_sha256": "a1a259b95752b5c97c31c9a389371ca9f2fcaf3974193d89626daa6b2c187f8d",
+  "rules": [
+    "per_marker (used)",
+    "gmm_midpoint_top2",
+    "gmm2_posterior"
+  ],
+  "slides": [
+    "CRC01",
+    "CRC02",
+    "CRC03"
+  ],
+  "seed": 0,
+  "runtime_s": 1574.8
+}

@@ -14,6 +14,8 @@ dependencies = [
     "scimap>=2.4",
     "matplotlib>=3.9",
     "pyyaml>=6.0",
+    "anthropic[mcp]>=2.21.0",
+    "mcp>=2.3.0",
 ]
 
 [dependency-groups]
@@ -26,6 +28,9 @@ dev = ["pytest>=8", "ruff>=0.6"]
 constraint-dependencies = [
     "scikit-learn>=1.9,<1.10",
     "leidenalg<0.12",
+    # numcodecs 0.17.x (via anndata -> zarr): blosc/vlen blocked again from 2026-12-14, after
+    # loading fine on 2026-12-09; 0.16.6 blocked too. 0.16.5 loads. Loosen when newer ones are trusted.
+    "numcodecs<0.16.6",
 ]
 
 [build-system]
