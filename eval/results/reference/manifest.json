@@ -1,0 +1,167 @@
+{
+  "created": "2026-12-09T22:47:57-0800",
+  "git_commit": "a33a93d8bc0633c258766daf64e34c793b6f8b2b+dirty",
+  "config_path": "configs/pipeline.yaml",
+  "config_sha256": "a1a259b95752b5c97c31c9a389371ca9f2fcaf3974193d89626daa6b2c187f8d",
+  "config": {
+    "seed": 0,
+    "slides": [
+      "CRC01",
+      "CRC02",
+      "CRC03"
+    ],
+    "data_dir": "data",
+    "pixel_size_um": 0.325,
+    "qc": {
+      "area_min_px": 50,
+      "area_max_quantile": 0.999,
+      "hoechst_min_quantile": 0.01,
+      "af1_max_quantile": 0.995,
+      "argo550_max_quantile": 0.999
+    },
+    "gating": {
+      "method": "gmm_midpoint_top2",
+      "method_overrides": {
+        "CD45": "gmm2_posterior",
+        "Pan-CK": "gmm2_posterior",
+        "E-cadherin": "gmm2_posterior"
+      },
+      "gmm_components": 3,
+      "target_fdr": 0.05,
+      "fit_subsample": 200000,
+      "markers": [
+        "CD31",
+        "CD45",
+        "CD68",
+        "CD4",
+        "FOXP3",
+        "CD8a",
+        "CD45RO",
+        "CD20",
+        "PD-L1",
+        "CD3e",
+        "CD163",
+        "E-cadherin",
+        "PD-1",
+        "Ki67",
+        "Pan-CK",
+        "SMA"
+      ],
+      "workflow": "configs/phenotype_workflow.csv",
+      "sensitivity_rules": [
+        "gmm_midpoint_top2",
+        "gmm2_posterior"
+      ],
+      "lineage_checks": [
+        [
+          "FOXP3",
+          "CD3e",
+          "high"
+        ],
+        [
+          "FOXP3",
+          "CD4",
+          "high"
+        ],
+        [
+          "CD8a",
+          "CD3e",
+          "high"
+        ],
+        [
+          "CD3e",
+          "CD45",
+          "high"
+        ],
+        [
+          "CD20",
+          "CD45",
+          "high"
+        ],
+        [
+          "Pan-CK",
+          "E-cadherin",
+          "high"
+        ],
+        [
+          "CD20",
+          "CD3e",
+          "low"
+        ],
+        [
+          "CD8a",
+          "CD4",
+          "low"
+        ],
+        [
+          "CD68",
+          "CD3e",
+          "low"
+        ],
+        [
+          "Pan-CK",
+          "CD45",
+          "low"
+        ]
+      ]
+    },
+    "spatial": {
+      "interaction_radius_um": 20,
+      "interaction_permutations": 200,
+      "niche_radius_um": 30,
+      "niche_k": 8,
+      "near_epithelium_um": 20
+    }
+  },
+  "workflow_csv_sha256": "c454f2c1a0b54e3f7908f35a70370a9eba02446e12e90c73b7b459c4bd863534",
+  "slides": [
+    "CRC01",
+    "CRC02",
+    "CRC03"
+  ],
+  "inputs": {
+    "CRC01": {
+      "file": "P37_S29-CRC01.csv",
+      "bytes": 813143745,
+      "sha256": "0857168a02864d714dd19d2dbc46cae2c2a906da86f2b0dd8902bc1e83b44c74"
+    },
+    "CRC02": {
+      "file": "P37_S30-CRC02.csv",
+      "bytes": 634268626,
+      "sha256": "746104550df5f327f1b71c499ebad5049d8db4f6de6c7e75ab216f1bfa657836"
+    },
+    "CRC03": {
+      "file": "P37_S31-CRC03.csv",
+      "bytes": 1021889229,
+      "sha256": "23d0b592b6986cbe0d570e2591d662214bd54c596c8b71bc6eadc0c3815c3aed"
+    }
+  },
+  "n_cells_after_qc": {
+    "CRC01": 1593365,
+    "CRC02": 1238917,
+    "CRC03": 1999238
+  },
+  "packages": {
+    "scimap": "2.4.1",
+    "anndata": "0.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "timings_s": {
+    "load": 4.9,
+    "qc": 4.0,
+    "phenotype": 300.9,
+    "gating diagnostics": 63.3,
+    "gating sensitivity": 601.7,
+    "distance to epithelium": 9.0,
+    "neighborhood enrichment": 178.1,
+    "niches": 28.0,
+    "write per-cell table": 3.5,
+    "figures": 16.0
+  }
+}

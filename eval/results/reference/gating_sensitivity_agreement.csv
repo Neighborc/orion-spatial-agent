@@ -1,0 +1,7 @@
+imageid,label_agreement,alt_rule
+CRC01,0.71748,gmm_midpoint_top2
+CRC02,0.74404,gmm_midpoint_top2
+CRC03,0.66733,gmm_midpoint_top2
+CRC01,0.86413,gmm2_posterior
+CRC02,0.88566,gmm2_posterior
+CRC03,0.89792,gmm2_posterior

@@ -1,0 +1,17 @@
+marker,rule
+CD31,gmm_midpoint_top2
+CD45,gmm2_posterior
+CD68,gmm_midpoint_top2
+CD4,gmm_midpoint_top2
+FOXP3,gmm_midpoint_top2
+CD8a,gmm_midpoint_top2
+CD45RO,gmm_midpoint_top2
+CD20,gmm_midpoint_top2
+PD-L1,gmm_midpoint_top2
+CD3e,gmm_midpoint_top2
+CD163,gmm_midpoint_top2
+E-cadherin,gmm2_posterior
+PD-1,gmm_midpoint_top2
+Ki67,gmm_midpoint_top2
+Pan-CK,gmm2_posterior
+SMA,gmm_midpoint_top2

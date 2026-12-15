@@ -1,0 +1,121 @@
+imageid,given,then,expect,n_given,p,rule
+CRC01,FOXP3,CD3e,high,42423,0.7758,per_marker (used)
+CRC01,FOXP3,CD4,high,42423,0.7105,per_marker (used)
+CRC01,CD8a,CD3e,high,59557,0.8576,per_marker (used)
+CRC01,CD3e,CD45,high,141409,0.9985,per_marker (used)
+CRC01,CD20,CD45,high,20087,0.9415,per_marker (used)
+CRC01,Pan-CK,E-cadherin,high,988321,0.9627,per_marker (used)
+CRC01,CD20,CD3e,low,20087,0.4150,per_marker (used)
+CRC01,CD8a,CD4,low,59557,0.2267,per_marker (used)
+CRC01,CD68,CD3e,low,99645,0.1953,per_marker (used)
+CRC01,Pan-CK,CD45,low,988321,0.1760,per_marker (used)
+CRC02,FOXP3,CD3e,high,23927,0.6135,per_marker (used)
+CRC02,FOXP3,CD4,high,23927,0.7267,per_marker (used)
+CRC02,CD8a,CD3e,high,19991,0.7533,per_marker (used)
+CRC02,CD3e,CD45,high,81143,0.8615,per_marker (used)
+CRC02,CD20,CD45,high,20050,0.8656,per_marker (used)
+CRC02,Pan-CK,E-cadherin,high,861816,0.8827,per_marker (used)
+CRC02,CD20,CD3e,low,20050,0.3637,per_marker (used)
+CRC02,CD8a,CD4,low,19991,0.4424,per_marker (used)
+CRC02,CD68,CD3e,low,48997,0.1587,per_marker (used)
+CRC02,Pan-CK,CD45,low,861816,0.1323,per_marker (used)
+CRC03,FOXP3,CD3e,high,33928,0.5818,per_marker (used)
+CRC03,FOXP3,CD4,high,33928,0.8069,per_marker (used)
+CRC03,CD8a,CD3e,high,32663,0.5228,per_marker (used)
+CRC03,CD3e,CD45,high,127470,0.9064,per_marker (used)
+CRC03,CD20,CD45,high,71442,0.8444,per_marker (used)
+CRC03,Pan-CK,E-cadherin,high,1318218,0.9590,per_marker (used)
+CRC03,CD20,CD3e,low,71442,0.4704,per_marker (used)
+CRC03,CD8a,CD4,low,32663,0.5668,per_marker (used)
+CRC03,CD68,CD3e,low,106428,0.2694,per_marker (used)
+CRC03,Pan-CK,CD45,low,1318218,0.1075,per_marker (used)
+CRC01,FOXP3,CD3e,high,42423,0.7758,gmm_midpoint_top2
+CRC01,FOXP3,CD4,high,42423,0.7105,gmm_midpoint_top2
+CRC01,CD8a,CD3e,high,59557,0.8576,gmm_midpoint_top2
+CRC01,CD3e,CD45,high,141409,0.9079,gmm_midpoint_top2
+CRC01,CD20,CD45,high,20087,0.8593,gmm_midpoint_top2
+CRC01,Pan-CK,E-cadherin,high,431462,0.6445,gmm_midpoint_top2
+CRC01,CD20,CD3e,low,20087,0.4150,gmm_midpoint_top2
+CRC01,CD8a,CD4,low,59557,0.2267,gmm_midpoint_top2
+CRC01,CD68,CD3e,low,99645,0.1953,gmm_midpoint_top2
+CRC01,Pan-CK,CD45,low,431462,0.0171,gmm_midpoint_top2
+CRC02,FOXP3,CD3e,high,23927,0.6135,gmm_midpoint_top2
+CRC02,FOXP3,CD4,high,23927,0.7267,gmm_midpoint_top2
+CRC02,CD8a,CD3e,high,19991,0.7533,gmm_midpoint_top2
+CRC02,CD3e,CD45,high,81143,0.7685,gmm_midpoint_top2
+CRC02,CD20,CD45,high,20050,0.6877,gmm_midpoint_top2
+CRC02,Pan-CK,E-cadherin,high,361264,0.7170,gmm_midpoint_top2
+CRC02,CD20,CD3e,low,20050,0.3637,gmm_midpoint_top2
+CRC02,CD8a,CD4,low,19991,0.4424,gmm_midpoint_top2
+CRC02,CD68,CD3e,low,48997,0.1587,gmm_midpoint_top2
+CRC02,Pan-CK,CD45,low,361264,0.0167,gmm_midpoint_top2
+CRC03,FOXP3,CD3e,high,33928,0.5818,gmm_midpoint_top2
+CRC03,FOXP3,CD4,high,33928,0.8069,gmm_midpoint_top2
+CRC03,CD8a,CD3e,high,32663,0.5228,gmm_midpoint_top2
+CRC03,CD3e,CD45,high,127470,0.7312,gmm_midpoint_top2
+CRC03,CD20,CD45,high,71442,0.6029,gmm_midpoint_top2
+CRC03,Pan-CK,E-cadherin,high,524228,0.6864,gmm_midpoint_top2
+CRC03,CD20,CD3e,low,71442,0.4704,gmm_midpoint_top2
+CRC03,CD8a,CD4,low,32663,0.5668,gmm_midpoint_top2
+CRC03,CD68,CD3e,low,106428,0.2694,gmm_midpoint_top2
+CRC03,Pan-CK,CD45,low,524228,0.0235,gmm_midpoint_top2
+CRC01,FOXP3,CD3e,high,88502,0.7036,gmm2_posterior
+CRC01,FOXP3,CD4,high,88502,0.8306,gmm2_posterior
+CRC01,CD8a,CD3e,high,165526,0.7390,gmm2_posterior
+CRC01,CD3e,CD45,high,244372,0.9637,gmm2_posterior
+CRC01,CD20,CD45,high,37080,0.8672,gmm2_posterior
+CRC01,Pan-CK,E-cadherin,high,988321,0.9627,gmm2_posterior
+CRC01,CD20,CD3e,low,37080,0.5308,gmm2_posterior
+CRC01,CD8a,CD4,low,165526,0.5475,gmm2_posterior
+CRC01,CD68,CD3e,low,265311,0.3319,gmm2_posterior
+CRC01,Pan-CK,CD45,low,988321,0.1760,gmm2_posterior
+CRC02,FOXP3,CD3e,high,66153,0.4507,gmm2_posterior
+CRC02,FOXP3,CD4,high,66153,0.7476,gmm2_posterior
+CRC02,CD8a,CD3e,high,54716,0.5329,gmm2_posterior
+CRC02,CD3e,CD45,high,96420,0.8093,gmm2_posterior
+CRC02,CD20,CD45,high,22317,0.8443,gmm2_posterior
+CRC02,Pan-CK,E-cadherin,high,861816,0.8827,gmm2_posterior
+CRC02,CD20,CD3e,low,22317,0.3853,gmm2_posterior
+CRC02,CD8a,CD4,low,54716,0.6624,gmm2_posterior
+CRC02,CD68,CD3e,low,143667,0.2095,gmm2_posterior
+CRC02,Pan-CK,CD45,low,861816,0.1323,gmm2_posterior
+CRC03,FOXP3,CD3e,high,146766,0.5127,gmm2_posterior
+CRC03,FOXP3,CD4,high,146766,0.8149,gmm2_posterior
+CRC03,CD8a,CD3e,high,150485,0.6331,gmm2_posterior
+CRC03,CD3e,CD45,high,225402,0.7912,gmm2_posterior
+CRC03,CD20,CD45,high,91342,0.8007,gmm2_posterior
+CRC03,Pan-CK,E-cadherin,high,1318218,0.9590,gmm2_posterior
+CRC03,CD20,CD3e,low,91342,0.6385,gmm2_posterior
+CRC03,CD8a,CD4,low,150485,0.8215,gmm2_posterior
+CRC03,CD68,CD3e,low,274884,0.3322,gmm2_posterior
+CRC03,Pan-CK,CD45,low,1318218,0.1075,gmm2_posterior
+CRC01,FOXP3,CD3e,high,103054,0.6700,gmm2_fdr
+CRC01,FOXP3,CD4,high,103054,0.8216,gmm2_fdr
+CRC01,CD8a,CD3e,high,184052,0.7135,gmm2_fdr
+CRC01,CD3e,CD45,high,257513,0.9627,gmm2_fdr
+CRC01,CD20,CD45,high,44449,0.8714,gmm2_fdr
+CRC01,Pan-CK,E-cadherin,high,1051530,0.9474,gmm2_fdr
+CRC01,CD20,CD3e,low,44449,0.5194,gmm2_fdr
+CRC01,CD8a,CD4,low,184052,0.5689,gmm2_fdr
+CRC01,CD68,CD3e,low,286100,0.3421,gmm2_fdr
+CRC01,Pan-CK,CD45,low,1051530,0.2509,gmm2_fdr
+CRC02,FOXP3,CD3e,high,78492,0.4317,gmm2_fdr
+CRC02,FOXP3,CD4,high,78492,0.7385,gmm2_fdr
+CRC02,CD8a,CD3e,high,64763,0.5052,gmm2_fdr
+CRC02,CD3e,CD45,high,102684,0.8164,gmm2_fdr
+CRC02,CD20,CD45,high,24675,0.8488,gmm2_fdr
+CRC02,Pan-CK,E-cadherin,high,917136,0.8757,gmm2_fdr
+CRC02,CD20,CD3e,low,24675,0.3841,gmm2_fdr
+CRC02,CD8a,CD4,low,64763,0.6666,gmm2_fdr
+CRC02,CD68,CD3e,low,154447,0.2173,gmm2_fdr
+CRC02,Pan-CK,CD45,low,917136,0.1859,gmm2_fdr
+CRC03,FOXP3,CD3e,high,173949,0.5079,gmm2_fdr
+CRC03,FOXP3,CD4,high,173949,0.8065,gmm2_fdr
+CRC03,CD8a,CD3e,high,170862,0.6304,gmm2_fdr
+CRC03,CD3e,CD45,high,239274,0.8125,gmm2_fdr
+CRC03,CD20,CD45,high,87916,0.8372,gmm2_fdr
+CRC03,Pan-CK,E-cadherin,high,1400003,0.9505,gmm2_fdr
+CRC03,CD20,CD3e,low,87916,0.6586,gmm2_fdr
+CRC03,CD8a,CD4,low,170862,0.8211,gmm2_fdr
+CRC03,CD68,CD3e,low,301543,0.3301,gmm2_fdr
+CRC03,Pan-CK,CD45,low,1400003,0.1485,gmm2_fdr

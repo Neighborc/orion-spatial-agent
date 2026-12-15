@@ -1,0 +1,14 @@
+{
+  "created": "2026-12-09T22:49:32-0800",
+  "config_sha256": "a1a259b95752b5c97c31c9a389371ca9f2fcaf3974193d89626daa6b2c187f8d",
+  "reps": 5,
+  "subsample_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "fit_subsample": 200000,
+  "runtime_s": 92.4
+}

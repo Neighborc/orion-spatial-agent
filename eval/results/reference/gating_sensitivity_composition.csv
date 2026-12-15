@@ -1,0 +1,61 @@
+imageid,phenotype,n,fraction,n_alt,fraction_alt,alt_rule
+CRC01,B cell,12024,0.00755,11327,0.00711,gmm_midpoint_top2
+CRC01,CD4 T cell,53120,0.03334,50643,0.03178,gmm_midpoint_top2
+CRC01,CD8 T cell,37186,0.02334,36321,0.02280,gmm_midpoint_top2
+CRC01,Endothelial,36337,0.02281,48404,0.03038,gmm_midpoint_top2
+CRC01,Epithelial,925314,0.58073,685605,0.43029,gmm_midpoint_top2
+CRC01,Immune,128206,0.08046,40696,0.02554,gmm_midpoint_top2
+CRC01,Macrophage,192224,0.12064,82798,0.05196,gmm_midpoint_top2
+CRC01,SMA+ stroma,100524,0.06309,122976,0.07718,gmm_midpoint_top2
+CRC01,T cell,19994,0.01255,13483,0.00846,gmm_midpoint_top2
+CRC01,Unknown,88436,0.05550,501112,0.31450,gmm_midpoint_top2
+CRC02,B cell,8496,0.00686,8261,0.00667,gmm_midpoint_top2
+CRC02,CD4 T cell,28293,0.02284,27839,0.02247,gmm_midpoint_top2
+CRC02,CD8 T cell,9894,0.00799,10085,0.00814,gmm_midpoint_top2
+CRC02,Endothelial,28606,0.02309,33778,0.02726,gmm_midpoint_top2
+CRC02,Epithelial,799843,0.64560,538140,0.43436,gmm_midpoint_top2
+CRC02,Immune,69303,0.05594,44920,0.03626,gmm_midpoint_top2
+CRC02,Macrophage,77167,0.06229,55182,0.04454,gmm_midpoint_top2
+CRC02,SMA+ stroma,130425,0.10527,151133,0.12199,gmm_midpoint_top2
+CRC02,T cell,10637,0.00859,8821,0.00712,gmm_midpoint_top2
+CRC02,Unknown,76253,0.06155,360758,0.29119,gmm_midpoint_top2
+CRC03,B cell,22635,0.01132,18717,0.00936,gmm_midpoint_top2
+CRC03,CD4 T cell,35994,0.01800,35065,0.01754,gmm_midpoint_top2
+CRC03,CD8 T cell,11391,0.00570,11463,0.00573,gmm_midpoint_top2
+CRC03,Endothelial,47770,0.02389,60582,0.03030,gmm_midpoint_top2
+CRC03,Epithelial,1327052,0.66378,797456,0.39888,gmm_midpoint_top2
+CRC03,Immune,184040,0.09206,94680,0.04736,gmm_midpoint_top2
+CRC03,Macrophage,116930,0.05849,92606,0.04632,gmm_midpoint_top2
+CRC03,SMA+ stroma,75251,0.03764,95229,0.04763,gmm_midpoint_top2
+CRC03,T cell,23646,0.01183,16522,0.00826,gmm_midpoint_top2
+CRC03,Unknown,154529,0.07729,776918,0.38861,gmm_midpoint_top2
+CRC01,B cell,12024,0.00755,12888,0.00809,gmm2_posterior
+CRC01,CD4 T cell,53120,0.03334,85864,0.05389,gmm2_posterior
+CRC01,CD8 T cell,37186,0.02334,61290,0.03847,gmm2_posterior
+CRC01,Endothelial,36337,0.02281,44204,0.02774,gmm2_posterior
+CRC01,Epithelial,925314,0.58073,921019,0.57803,gmm2_posterior
+CRC01,Immune,128206,0.08046,45911,0.02881,gmm2_posterior
+CRC01,Macrophage,192224,0.12064,178236,0.11186,gmm2_posterior
+CRC01,SMA+ stroma,100524,0.06309,213199,0.13380,gmm2_posterior
+CRC01,T cell,19994,0.01255,4717,0.00296,gmm2_posterior
+CRC01,Unknown,88436,0.05550,26037,0.01634,gmm2_posterior
+CRC02,B cell,8496,0.00686,7940,0.00641,gmm2_posterior
+CRC02,CD4 T cell,28293,0.02284,34217,0.02762,gmm2_posterior
+CRC02,CD8 T cell,9894,0.00799,11351,0.00916,gmm2_posterior
+CRC02,Endothelial,28606,0.02309,29284,0.02364,gmm2_posterior
+CRC02,Epithelial,799843,0.64560,782154,0.63132,gmm2_posterior
+CRC02,Immune,69303,0.05594,39067,0.03153,gmm2_posterior
+CRC02,Macrophage,77167,0.06229,77044,0.06219,gmm2_posterior
+CRC02,SMA+ stroma,130425,0.10527,234586,0.18935,gmm2_posterior
+CRC02,T cell,10637,0.00859,2288,0.00185,gmm2_posterior
+CRC02,Unknown,76253,0.06155,20986,0.01694,gmm2_posterior
+CRC03,B cell,22635,0.01132,21463,0.01074,gmm2_posterior
+CRC03,CD4 T cell,35994,0.01800,54345,0.02718,gmm2_posterior
+CRC03,CD8 T cell,11391,0.00570,16810,0.00841,gmm2_posterior
+CRC03,Endothelial,47770,0.02389,63443,0.03173,gmm2_posterior
+CRC03,Epithelial,1327052,0.66378,1314181,0.65734,gmm2_posterior
+CRC03,Immune,184040,0.09206,79657,0.03984,gmm2_posterior
+CRC03,Macrophage,116930,0.05849,174075,0.08707,gmm2_posterior
+CRC03,SMA+ stroma,75251,0.03764,160679,0.08037,gmm2_posterior
+CRC03,T cell,23646,0.01183,8602,0.00430,gmm2_posterior
+CRC03,Unknown,154529,0.07729,105983,0.05301,gmm2_posterior

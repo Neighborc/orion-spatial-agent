@@ -15,4 +15,10 @@ Portfolio project for a computational-biology / AI-for-science job search (targe
 - Before going public, run the `portfolio-repo-publish` skill.
 
 ## Status
-2026-12-08: scaffold only (DESIGN, download script, empty package). Next: milestone W1 in DESIGN.md.
+- 2026-12-08: scaffold only (DESIGN, download script, empty package).
+- 2026-12-09: W1 done, except the comparison with Lin et al. 2023. The paper is not fetchable from here (Nature login, PMC CAPTCHA, Europe PMC 500), so it needs a local copy of the PDF. The pipeline and its tests are in `pipeline/`. Results are in `eval/results/reference/`, from `scripts/run_reference.py` (~20 min) and `scripts/gate_stability.py` (~25 min). Gating is per-marker; there is no Treg class; W2 questions are tagged gating-robust or gating-sensitive (DESIGN.md § Decisions). Next: W2 (MCP server + agent).
+- Only one session should run the pipeline at a time: runs share `eval/results/reference/` and `outputs/`, and a second run wipes the first's results.
+
+## Gotchas
+- Windows Smart App Control blocks some freshly released wheels: pins are in `pyproject.toml [tool.uv]`, and `orion_agent._compat.import_scimap()` is the only way to import scimap. See the `windows-venv-blocked-launcher` skill.
+- Full 3-slide run: about 4.9M cells. Phenotyping runs per slide to keep peak RAM manageable on a 32 GB machine.

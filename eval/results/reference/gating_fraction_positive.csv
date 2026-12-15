@@ -1,0 +1,193 @@
+imageid,marker,frac_positive,rule
+CRC01,CD31,0.03743,per_marker (used)
+CRC01,CD45,0.37100,per_marker (used)
+CRC01,CD68,0.06254,per_marker (used)
+CRC01,CD4,0.06533,per_marker (used)
+CRC01,FOXP3,0.02662,per_marker (used)
+CRC01,CD8a,0.03738,per_marker (used)
+CRC01,CD45RO,0.14773,per_marker (used)
+CRC01,CD20,0.01261,per_marker (used)
+CRC01,PD-L1,0.12795,per_marker (used)
+CRC01,CD3e,0.08875,per_marker (used)
+CRC01,CD163,0.17650,per_marker (used)
+CRC01,E-cadherin,0.60570,per_marker (used)
+CRC01,PD-1,0.09837,per_marker (used)
+CRC01,Ki67,0.12025,per_marker (used)
+CRC01,Pan-CK,0.62027,per_marker (used)
+CRC01,SMA,0.08639,per_marker (used)
+CRC02,CD31,0.03859,per_marker (used)
+CRC02,CD45,0.24255,per_marker (used)
+CRC02,CD68,0.03955,per_marker (used)
+CRC02,CD4,0.04662,per_marker (used)
+CRC02,FOXP3,0.01931,per_marker (used)
+CRC02,CD8a,0.01614,per_marker (used)
+CRC02,CD45RO,0.11462,per_marker (used)
+CRC02,CD20,0.01618,per_marker (used)
+CRC02,PD-L1,0.14921,per_marker (used)
+CRC02,CD3e,0.06550,per_marker (used)
+CRC02,CD163,0.09780,per_marker (used)
+CRC02,E-cadherin,0.62262,per_marker (used)
+CRC02,PD-1,0.13853,per_marker (used)
+CRC02,Ki67,0.12248,per_marker (used)
+CRC02,Pan-CK,0.69562,per_marker (used)
+CRC02,SMA,0.14568,per_marker (used)
+CRC03,CD31,0.04725,per_marker (used)
+CRC03,CD45,0.26830,per_marker (used)
+CRC03,CD68,0.05323,per_marker (used)
+CRC03,CD4,0.04650,per_marker (used)
+CRC03,FOXP3,0.01697,per_marker (used)
+CRC03,CD8a,0.01634,per_marker (used)
+CRC03,CD45RO,0.11177,per_marker (used)
+CRC03,CD20,0.03573,per_marker (used)
+CRC03,PD-L1,0.11116,per_marker (used)
+CRC03,CD3e,0.06376,per_marker (used)
+CRC03,CD163,0.06254,per_marker (used)
+CRC03,E-cadherin,0.67698,per_marker (used)
+CRC03,PD-1,0.13351,per_marker (used)
+CRC03,Ki67,0.08190,per_marker (used)
+CRC03,Pan-CK,0.65936,per_marker (used)
+CRC03,SMA,0.06067,per_marker (used)
+CRC01,CD31,0.03743,gmm_midpoint_top2
+CRC01,CD45,0.15716,gmm_midpoint_top2
+CRC01,CD68,0.06254,gmm_midpoint_top2
+CRC01,CD4,0.06533,gmm_midpoint_top2
+CRC01,FOXP3,0.02662,gmm_midpoint_top2
+CRC01,CD8a,0.03738,gmm_midpoint_top2
+CRC01,CD45RO,0.14773,gmm_midpoint_top2
+CRC01,CD20,0.01261,gmm_midpoint_top2
+CRC01,PD-L1,0.12795,gmm_midpoint_top2
+CRC01,CD3e,0.08875,gmm_midpoint_top2
+CRC01,CD163,0.17650,gmm_midpoint_top2
+CRC01,E-cadherin,0.33872,gmm_midpoint_top2
+CRC01,PD-1,0.09837,gmm_midpoint_top2
+CRC01,Ki67,0.12025,gmm_midpoint_top2
+CRC01,Pan-CK,0.27079,gmm_midpoint_top2
+CRC01,SMA,0.08639,gmm_midpoint_top2
+CRC02,CD31,0.03859,gmm_midpoint_top2
+CRC02,CD45,0.14224,gmm_midpoint_top2
+CRC02,CD68,0.03955,gmm_midpoint_top2
+CRC02,CD4,0.04662,gmm_midpoint_top2
+CRC02,FOXP3,0.01931,gmm_midpoint_top2
+CRC02,CD8a,0.01614,gmm_midpoint_top2
+CRC02,CD45RO,0.11462,gmm_midpoint_top2
+CRC02,CD20,0.01618,gmm_midpoint_top2
+CRC02,PD-L1,0.14921,gmm_midpoint_top2
+CRC02,CD3e,0.06550,gmm_midpoint_top2
+CRC02,CD163,0.09780,gmm_midpoint_top2
+CRC02,E-cadherin,0.35712,gmm_midpoint_top2
+CRC02,PD-1,0.13853,gmm_midpoint_top2
+CRC02,Ki67,0.12248,gmm_midpoint_top2
+CRC02,Pan-CK,0.29160,gmm_midpoint_top2
+CRC02,SMA,0.14568,gmm_midpoint_top2
+CRC03,CD31,0.04725,gmm_midpoint_top2
+CRC03,CD45,0.14988,gmm_midpoint_top2
+CRC03,CD68,0.05323,gmm_midpoint_top2
+CRC03,CD4,0.04650,gmm_midpoint_top2
+CRC03,FOXP3,0.01697,gmm_midpoint_top2
+CRC03,CD8a,0.01634,gmm_midpoint_top2
+CRC03,CD45RO,0.11177,gmm_midpoint_top2
+CRC03,CD20,0.03573,gmm_midpoint_top2
+CRC03,PD-L1,0.11116,gmm_midpoint_top2
+CRC03,CD3e,0.06376,gmm_midpoint_top2
+CRC03,CD163,0.06254,gmm_midpoint_top2
+CRC03,E-cadherin,0.32539,gmm_midpoint_top2
+CRC03,PD-1,0.13351,gmm_midpoint_top2
+CRC03,Ki67,0.08190,gmm_midpoint_top2
+CRC03,Pan-CK,0.26221,gmm_midpoint_top2
+CRC03,SMA,0.06067,gmm_midpoint_top2
+CRC01,CD31,0.10130,gmm2_posterior
+CRC01,CD45,0.37100,gmm2_posterior
+CRC01,CD68,0.16651,gmm2_posterior
+CRC01,CD4,0.18774,gmm2_posterior
+CRC01,FOXP3,0.05554,gmm2_posterior
+CRC01,CD8a,0.10388,gmm2_posterior
+CRC01,CD45RO,0.09901,gmm2_posterior
+CRC01,CD20,0.02327,gmm2_posterior
+CRC01,PD-L1,0.26145,gmm2_posterior
+CRC01,CD3e,0.15337,gmm2_posterior
+CRC01,CD163,0.20317,gmm2_posterior
+CRC01,E-cadherin,0.60570,gmm2_posterior
+CRC01,PD-1,0.16497,gmm2_posterior
+CRC01,Ki67,0.33025,gmm2_posterior
+CRC01,Pan-CK,0.62027,gmm2_posterior
+CRC01,SMA,0.23875,gmm2_posterior
+CRC02,CD31,0.07169,gmm2_posterior
+CRC02,CD45,0.24255,gmm2_posterior
+CRC02,CD68,0.11596,gmm2_posterior
+CRC02,CD4,0.13280,gmm2_posterior
+CRC02,FOXP3,0.05340,gmm2_posterior
+CRC02,CD8a,0.04416,gmm2_posterior
+CRC02,CD45RO,0.23683,gmm2_posterior
+CRC02,CD20,0.01801,gmm2_posterior
+CRC02,PD-L1,0.18610,gmm2_posterior
+CRC02,CD3e,0.07783,gmm2_posterior
+CRC02,CD163,0.05734,gmm2_posterior
+CRC02,E-cadherin,0.62262,gmm2_posterior
+CRC02,PD-1,0.38199,gmm2_posterior
+CRC02,Ki67,0.36010,gmm2_posterior
+CRC02,Pan-CK,0.69562,gmm2_posterior
+CRC02,SMA,0.32365,gmm2_posterior
+CRC03,CD31,0.09911,gmm2_posterior
+CRC03,CD45,0.26830,gmm2_posterior
+CRC03,CD68,0.13749,gmm2_posterior
+CRC03,CD4,0.15716,gmm2_posterior
+CRC03,FOXP3,0.07341,gmm2_posterior
+CRC03,CD8a,0.07527,gmm2_posterior
+CRC03,CD45RO,0.10538,gmm2_posterior
+CRC03,CD20,0.04569,gmm2_posterior
+CRC03,PD-L1,0.14120,gmm2_posterior
+CRC03,CD3e,0.11274,gmm2_posterior
+CRC03,CD163,0.12325,gmm2_posterior
+CRC03,E-cadherin,0.67698,gmm2_posterior
+CRC03,PD-1,0.30846,gmm2_posterior
+CRC03,Ki67,0.21764,gmm2_posterior
+CRC03,Pan-CK,0.65936,gmm2_posterior
+CRC03,SMA,0.15367,gmm2_posterior
+CRC01,CD31,0.11547,gmm2_fdr
+CRC01,CD45,0.40277,gmm2_fdr
+CRC01,CD68,0.17956,gmm2_fdr
+CRC01,CD4,0.20231,gmm2_fdr
+CRC01,FOXP3,0.06468,gmm2_fdr
+CRC01,CD8a,0.11551,gmm2_fdr
+CRC01,CD45RO,0.09028,gmm2_fdr
+CRC01,CD20,0.02790,gmm2_fdr
+CRC01,PD-L1,0.08298,gmm2_fdr
+CRC01,CD3e,0.16162,gmm2_fdr
+CRC01,CD163,0.09540,gmm2_fdr
+CRC01,E-cadherin,0.64338,gmm2_fdr
+CRC01,PD-1,0.11892,gmm2_fdr
+CRC01,Ki67,0.35710,gmm2_fdr
+CRC01,Pan-CK,0.65994,gmm2_fdr
+CRC01,SMA,0.25317,gmm2_fdr
+CRC02,CD31,0.07711,gmm2_fdr
+CRC02,CD45,0.26832,gmm2_fdr
+CRC02,CD68,0.12466,gmm2_fdr
+CRC02,CD4,0.14700,gmm2_fdr
+CRC02,FOXP3,0.06336,gmm2_fdr
+CRC02,CD8a,0.05227,gmm2_fdr
+CRC02,CD45RO,0.06850,gmm2_fdr
+CRC02,CD20,0.01992,gmm2_fdr
+CRC02,PD-L1,0.14129,gmm2_fdr
+CRC02,CD3e,0.08288,gmm2_fdr
+CRC02,CD163,0.05664,gmm2_fdr
+CRC02,E-cadherin,0.66088,gmm2_fdr
+CRC02,PD-1,0.09595,gmm2_fdr
+CRC02,Ki67,0.38375,gmm2_fdr
+CRC02,Pan-CK,0.74027,gmm2_fdr
+CRC02,SMA,0.34462,gmm2_fdr
+CRC03,CD31,0.10577,gmm2_fdr
+CRC03,CD45,0.29456,gmm2_fdr
+CRC03,CD68,0.15083,gmm2_fdr
+CRC03,CD4,0.16985,gmm2_fdr
+CRC03,FOXP3,0.08701,gmm2_fdr
+CRC03,CD8a,0.08546,gmm2_fdr
+CRC03,CD45RO,0.10340,gmm2_fdr
+CRC03,CD20,0.04397,gmm2_fdr
+CRC03,PD-L1,0.12194,gmm2_fdr
+CRC03,CD3e,0.11968,gmm2_fdr
+CRC03,CD163,0.12735,gmm2_fdr
+CRC03,E-cadherin,0.71906,gmm2_fdr
+CRC03,PD-1,0.07108,gmm2_fdr
+CRC03,Ki67,0.23053,gmm2_fdr
+CRC03,Pan-CK,0.70027,gmm2_fdr
+CRC03,SMA,0.16209,gmm2_fdr

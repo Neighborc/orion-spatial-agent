@@ -1,0 +1,61 @@
+# Reference pipeline configuration. Every choice that changes a reported number lives here,
+# and the whole file (plus its hash) is copied into each results manifest.
+
+seed: 0
+slides: [CRC01, CRC02, CRC03]
+data_dir: data
+
+# Verified from the OME-XML of P37_S29-CRC01-mask.ome.tif (PhysicalSizeX/Y = 0.325 µm).
+pixel_size_um: 0.325
+
+qc:
+  # Per-slide filters. Quantiles are computed within each slide.
+  area_min_px: 50              # ~5.3 µm²; smaller objects are mostly segmentation fragments
+  area_max_quantile: 0.999     # very large objects: merged cells / segmentation errors
+  hoechst_min_quantile: 0.01   # dim nuclei: off-focus, debris, or out-of-tissue objects
+  af1_max_quantile: 0.995      # high autofluorescence bleeds into every channel (RBCs, debris)
+  argo550_max_quantile: 0.999  # Argo550 is not used for phenotyping; its extreme tail flags bright debris
+
+gating:
+  # Per-slide, per-marker Gaussian mixture on log1p(intensity), clipped at the 0.01/99.99
+  # percentiles. Rules (see src/orion_agent/pipeline/phenotype.py):
+  #   gmm_midpoint_top2  scimap's rule: midpoint of the two highest of `gmm_components` means
+  #   gmm2_posterior     2 components, gate where P(high | x) = 0.5
+  #   gmm2_fdr           2 components, lowest gate with expected FDR <= target_fdr (Lin et al.)
+  # Default is per marker, chosen on lineage consistency (eval/results/reference/
+  # gating_lineage_consistency.csv; DESIGN.md "Decisions"): the 2-component rules over-call dim,
+  # rare markers (FOXP3, CD8a, CD20 ...), and the midpoint rule splits the large positive
+  # populations of the abundant lineage markers.
+  method: gmm_midpoint_top2
+  method_overrides:
+    CD45: gmm2_posterior
+    Pan-CK: gmm2_posterior
+    E-cadherin: gmm2_posterior
+  gmm_components: 3            # gmm_midpoint_top2 only
+  target_fdr: 0.05             # gmm2_fdr only
+  fit_subsample: 200000        # cells per slide used to fit each GMM
+  markers: [CD31, CD45, CD68, CD4, FOXP3, CD8a, CD45RO, CD20, PD-L1, CD3e, CD163,
+            E-cadherin, PD-1, Ki67, Pan-CK, SMA]
+  workflow: configs/phenotype_workflow.csv
+  # Alternatives re-run in full (all markers on one rule) to measure how much the gating choice
+  # moves cell-type composition.
+  sensitivity_rules: [gmm_midpoint_top2, gmm2_posterior]
+  # Lineage checks [A, B, expect]: P(B+ | A+) should be high or low. Computed for every rule.
+  lineage_checks:
+    - [FOXP3, CD3e, high]
+    - [FOXP3, CD4, high]
+    - [CD8a, CD3e, high]
+    - [CD3e, CD45, high]
+    - [CD20, CD45, high]
+    - [Pan-CK, E-cadherin, high]
+    - [CD20, CD3e, low]
+    - [CD8a, CD4, low]
+    - [CD68, CD3e, low]
+    - [Pan-CK, CD45, low]
+
+spatial:
+  interaction_radius_um: 20    # neighborhood enrichment: neighbors within this radius
+  interaction_permutations: 200
+  niche_radius_um: 30          # neighborhood composition used for niches
+  niche_k: 8                   # k-means clusters for cellular niches
+  near_epithelium_um: 20       # "near epithelium": immune cell within this distance of an epithelial cell

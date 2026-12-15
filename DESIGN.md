@@ -64,10 +64,27 @@ tests/                        unit tests for the pipeline (synthetic tables, kno
 - **W3:** eval harness (k = 5), results table, README as an evaluation report, blog post.
 - **Stretch:** H&E → IF virtual staining (pixel / cell / tissue-level evaluation) as an extra agent tool. Needs the images.
 
-## Decisions to make early
-- Spatial library: **squidpy** (AnnData ecosystem) vs **scimap** (built for CyCIF/Orion-style data by the same community). Pick one; don't wrap both.
-- Gating: manual thresholds per marker (Gaussian-mixture on log intensity) vs a published gating table. Record the choice; it drives every downstream number.
-- Agent runtime: Claude via the Anthropic SDK with an MCP client, vs Claude Code headless. Use current model IDs (check the claude-api skill).
+## Decisions
+- **Spatial library: scimap** (decided 2026-12-09). It is used for rescaling and hierarchical phenotyping (`pp.rescale`, `tl.phenotype_cells`), and as an independent cross-check of neighbor counts and distances in the tests. Neighborhood enrichment, distances and niches are implemented in `pipeline/spatial.py` on a sparse radius graph, because scimap 2.4's `tl.spatial_interaction` draws its permutations unseeded inside joblib workers (p-values change from run to run) and does not scale to ~2M cells per slide.
+- **Gating: per-slide GMM on log1p intensity, with the rule chosen per marker** (decided 2026-12-09):
+  - CD45, Pan-CK and E-cadherin (abundant lineage markers) use `gmm2_posterior` (2 components, gate where P(high | x) = 0.5).
+  - All other markers use scimap's rule, `gmm_midpoint_top2` (midpoint of the two highest of 3 component means).
+
+  Evidence:
+  - *Synthetic:* the midpoint rule puts the gate inside the positive mode when positives are common. At 50% positives it calls under 40% positive (`tests/test_phenotype.py`).
+  - *Real data:* there is no ground truth, so the rules are judged by lineage consistency (`pipeline/gating_qc.py`; numbers below from `eval/results/reference/gating_lineage_consistency.csv`, CRC01–03). The 2-component rules (posterior; and `gmm2_fdr`, the FDR rule from Lin et al.'s `CycIF_findcutoff.m`) over-call dim, rare markers, because their "high" component is the background's tail: 55–82% of CD8a+ cells were also CD4+, and 38–66% of CD20+ cells were CD3e+. The midpoint rule splits Pan-CK: only 64–72% of Pan-CK+ cells were E-cadherin+ (vs 88–96%). The per-marker choice has the best composite consistency score on every slide (0.82 / 0.76 / 0.72, vs at most 0.79 / 0.73 / 0.66 for any single rule; `gating_consistency_score.csv`). Its one weaker check is Pan-CK → CD45 co-positivity (11–18% vs 2%).
+  - *Residual:* co-positivity remains under any rule (e.g. CD3e+ in only 52% of CD8a+ cells in CRC03). This is consistent with spillover between touching cells and segmentation error, and is reported, not tuned away.
+
+  Every alternative rule is re-run in full as a sensitivity analysis. Gates are computed by us and passed to scimap explicitly, because scimap 2.4's `method='by_image'` maps fitted gates back by marker name only. Refitting each gate on 5 independent subsamples moves positive fractions by at most 1.7 percentage points (`gate_stability.csv`), so the rule matters far more than sampling noise.
+
+  *Implication for the agent eval:*
+  - Per-cell labels agree on 67–74% of cells between the per-marker gates and scimap's default rule, and on 86–90% with the all-2-component rule (`gating_sensitivity_agreement.csv`).
+  - Across rules, named immune types change by factors of 0.43–1.65 (e.g. macrophages 0.43× in CRC01 under scimap's rule; CD4 T 1.62× under the all-2-component rule). The parent-level remainder groups ('T cell', 'Immune') change by up to about 4.5× (`gating_sensitivity_composition.csv`).
+  - Therefore every W2 question is tagged **gating-robust** (its reference answer, e.g. a ranking or direction of effect, is the same under all three rules) or **gating-sensitive** (it is not). Results are reported for both groups.
+- **Phenotypes** (`configs/phenotype_workflow.csv`): Immune (CD45) → T (CD3e) → CD4 T / CD8 T; B (CD20); Macrophage (CD68 or CD163); Epithelial (Pan-CK or E-cadherin); Endothelial (CD31); SMA+ stroma. Cells that pass a parent gate but no child gate keep the parent label ('Immune', 'T cell').
+  - **No Treg class** (decided 2026-12-09). FOXP3 calls are not reliable on these slides under any gating rule tried: only 58–78% of FOXP3+ cells are CD3e+ (`gating_lineage_consistency.csv`), and a Treg level would label 34–42% of the CD4 lineage as Treg, which is implausibly high. FOXP3 is still gated and its lineage checks are reported, but FOXP3+ cells are not split out of CD4 T cells. Candidate causes: low FOXP3 signal-to-noise, and spillover between touching cells in dense lymphoid regions. "Epithelial" is not called "tumor": these resections also contain normal mucosa, and the panel has no marker that separates the two.
+- **Pixel size 0.325 µm**, read from the OME-XML of the CRC01 mask. All spatial parameters are in µm.
+- Agent runtime: Claude via the Anthropic SDK with an MCP client, vs Claude Code headless. Still open (W2). Use current model IDs (check the claude-api skill).
 
 ## Non-goals
 Training foundation models; using the 105 GB IF images in v1; clinical claims.

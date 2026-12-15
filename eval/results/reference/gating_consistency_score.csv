@@ -1,0 +1,5 @@
+rule,CRC01,CRC02,CRC03
+gmm2_fdr,0.7305,0.6762,0.6587
+gmm2_posterior,0.7481,0.6878,0.6612
+gmm_midpoint_top2,0.7901,0.7285,0.6602
+per_marker (used),0.8234,0.7606,0.7207

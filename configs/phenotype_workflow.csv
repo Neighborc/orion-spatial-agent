@@ -1,0 +1,10 @@
+Group,Phenotype,CD45,Pan-CK,E-cadherin,CD31,SMA,CD3e,CD20,CD68,CD163,CD4,CD8a
+all,Immune,pos,,,,,,,,,,
+all,Epithelial,,anypos,anypos,,,,,,,,
+all,Endothelial,,,,pos,,,,,,,
+all,SMA+ stroma,,,,,pos,,,,,,
+Immune,T cell,,,,,,pos,,,,,
+Immune,B cell,,,,,,,pos,,,,
+Immune,Macrophage,,,,,,,,anypos,anypos,,
+T cell,CD4 T cell,,,,,,,,,,pos,
+T cell,CD8 T cell,,,,,,,,,,,pos
