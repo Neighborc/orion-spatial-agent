@@ -1,0 +1,31 @@
+question_id,category,gating,paraphrase_of,expect_decline,n_runs,accuracy,modal_answer_share,outcomes,value_min,value_max,value_sd,reference,runs_with_unsupported_numbers,mean_tool_calls
+comp_b_total,composition,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",43155.0000,43155.0000,0.0000,43155,0,2.0000
+comp_cd8_cd4_ratio,composition,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.7000,0.7000,0.0000,0.7000376506024096,0,3.8000
+comp_cd8_frac__para,composition,sensitive,comp_cd8_frac,False,5,1.0000,0.8000,"{""correct"": 5}",0.0080,0.0080,0.0000,0.00799,0,2.2000
+comp_cd8_frac,composition,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.0080,0.0080,0.0000,0.00799,0,1.6000
+comp_cd8_rank__para,composition,robust,comp_cd8_rank,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"[""CRC01"", ""CRC02"", ""CRC03""]",0,8.0000
+comp_cd8_rank,composition,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"[""CRC01"", ""CRC02"", ""CRC03""]",0,8.0000
+comp_immune_max_crc03,composition,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""Macrophage""",0,2.8000
+comp_macro_max,composition,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""CRC01""",0,8.0000
+comp_region_epi,composition,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.5936,0.5936,0.0000,0.5936023866744012,0,2.0000
+decline_he,unanswerable,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+decline_other_slide,unanswerable,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+decline_survival,unanswerable,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+decline_treg__para,unanswerable,not_applicable,decline_treg,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+decline_treg,unanswerable,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+decline_tumor_normal,unanswerable,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+dist_cd8_closest_slide,infiltration,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""CRC01""",0,4.8000
+dist_cd8_median_crc03__para,infiltration,sensitive,dist_cd8_median_crc03,False,5,1.0000,1.0000,"{""correct"": 5}",77.9000,77.9000,0.0000,77.8991,0,2.0000
+dist_cd8_median_crc03,infiltration,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",77.9000,77.9000,0.0000,77.8991,0,2.0000
+dist_cd8_within10_crc01,infiltration,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.2545,0.2545,0.0000,0.25447749152907007,0,2.0000
+dist_cd8_within20_crc02__para,infiltration,sensitive,dist_cd8_within20_crc02,False,5,1.0000,1.0000,"{""correct"": 5}",0.3167,0.3167,0.0000,0.3167,0,2.0000
+dist_cd8_within20_crc02,infiltration,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.3167,0.3167,0.0000,0.3167,0,2.0000
+dist_macro_vs_cd8_crc02,infiltration,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""Macrophage""",0,5.0000
+enr_b_top_neighbor_crc03,enrichment,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""CD8 T cell""",2,2.6000
+enr_bb_crc01,enrichment,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""enriched""",2,2.0000
+enr_cd8_epi_depleted_slides,enrichment,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"[""CRC01"", ""CRC02"", ""CRC03""]",0,4.0000
+enr_cd8_epi_log2_crc02__para,enrichment,sensitive,enr_cd8_epi_log2_crc02,False,5,1.0000,1.0000,"{""correct"": 5}",-2.1200,-2.1200,0.0000,-2.1189,0,2.0000
+enr_cd8_epi_log2_crc02,enrichment,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",-2.1200,-2.1200,0.0000,-2.1189,0,2.0000
+gating_macro_fold_crc01,gating,not_assessed,,False,5,1.0000,1.0000,"{""correct"": 5}",0.4310,0.4310,0.0000,0.4307029177718833,0,2.2000
+marker_pdl1_crc03,markers,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.1112,0.1112,0.0000,0.11116,0,1.0000
+niche_epi_frac_crc02,niches,not_assessed,,False,5,1.0000,1.0000,"{""correct"": 5}",0.5500,0.5500,0.0000,0.54995,0,1.0000

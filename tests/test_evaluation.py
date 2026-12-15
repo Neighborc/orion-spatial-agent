@@ -85,3 +85,8 @@ def test_magnitude_suffixes_scale_value_and_precision():
               "output": json.dumps({"n_cells": 1238917, "n": 37186})}]
     assert grounding("about 1.2M cells and 37k CD8 T cells", tools, "q")["n_unsupported"] == 0
     assert grounding("about 1.5M cells", tools, "q")["unsupported"] == ["1.5M"]
+
+
+def test_ordinals_are_not_claims():
+    assert [x for x, _, _ in numbers_in("the 25th to 75th percentile, 1st and 2nd slides")] == []
+    assert [x for x, _, _ in numbers_in("27.7 to 189.5 µm (25th-75th)")] == ["27.7", "189.5"]

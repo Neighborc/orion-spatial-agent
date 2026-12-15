@@ -26,9 +26,10 @@ if TYPE_CHECKING:
     import pandas as pd
 
 ANSWER_RE = re.compile(r"<answer>\s*(\{.*?\})\s*</answer>", re.DOTALL)
-# A number not glued to a preceding letter/digit/dot (excludes CRC01, CD8, log2, v1.2.3 tails).
+# A number not glued to a preceding letter/digit/dot (excludes CRC01, CD8, log2, v1.2.3 tails),
+# and not an ordinal ("25th percentile" names a quantile, it is not a claimed value).
 NUM_RE = re.compile(r"(?<![A-Za-z0-9_.])([-+−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|"
-                    r"[-+−]?\d+(?:\.\d+)?)(?![\d])"
+                    r"[-+−]?\d+(?:\.\d+)?)(?![\d])(?!st\b|nd\b|rd\b|th\b)"
                     r"(?:\s?(k|K|M|thousand|million|billion)\b)?")
 SCALE = {"k": 1e3, "K": 1e3, "thousand": 1e3, "M": 1e6, "million": 1e6, "billion": 1e9}
 TRIVIAL_INTS = set(range(11))

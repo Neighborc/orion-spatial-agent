@@ -1,0 +1,151 @@
+question_id,outcome,correct,value,note,stop,n_tool_calls,n_tool_errors,tools_used,fallback_used,models_served,grounding_n_numbers,grounding_n_unsupported,grounding_unsupported,usage_input_tokens,usage_output_tokens,usage_cache_read_input_tokens,usage_cache_creation_input_tokens,duration_s,list_price_usd,repeat,run_id
+comp_b_total,correct,True,43155.0,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,27,7143,1821,7.37,0.0220326,0,7a95c12604b5
+comp_b_total,correct,True,43155.0,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,27,7143,1821,6.92,0.021612600000000003,1,458c7a2513af
+comp_b_total,correct,True,43155.0,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,27,6864,2102,7.7,0.0241848,2,4955d1d66cee
+comp_b_total,correct,True,43155.0,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],7,0,[],4,31,7145,1823,6.92,0.021948999999999996,3,5bc2fa73d316
+comp_b_total,correct,True,43155.0,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],7,0,[],4,29,7143,1821,7.2,0.022232599999999998,4,309b7df26e03
+comp_cd8_cd4_ratio,correct,True,0.700038,,end_turn,3,0,"['calculate', 'cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],10,0,[],6,51,12354,1917,9.18,0.028130799999999997,0,f2e486fa366c
+comp_cd8_cd4_ratio,correct,True,0.700038,,end_turn,3,0,"['calculate', 'cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],7,0,[],6,51,12354,1917,8.27,0.026250799999999998,1,dee725b61496
+comp_cd8_cd4_ratio,correct,True,0.700038,,end_turn,7,0,"['calculate', 'cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],13,0,[],10,367,23674,3061,12.53,0.0465828,2,04aa4f71e78d
+comp_cd8_cd4_ratio,correct,True,0.700038,,end_turn,3,0,"['calculate', 'cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],8,0,[],6,54,12350,1915,8.86,0.028154000000000002,3,fb9001d756a1
+comp_cd8_cd4_ratio,correct,True,0.700038,,end_turn,3,0,"['calculate', 'cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],9,0,[],6,56,12057,2214,8.82,0.0299274,4,ea8f584966af
+comp_cd8_frac__para,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,26,7209,1829,8.48,0.0251698,0,34d84773c40a
+comp_cd8_frac__para,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,12,6895,2173,7.94,0.027239000000000003,1,146d9cfa1250
+comp_cd8_frac__para,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],8,0,[],4,344,7207,1862,8.75,0.0257334,2,ea7f18fd9640
+comp_cd8_frac__para,correct,True,0.007986,,end_turn,3,0,"['calculate', 'cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],9,0,[],6,254,12439,2035,9.07,0.029151800000000002,3,922fe5ed3199
+comp_cd8_frac__para,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],7,0,[],4,12,7207,1862,8.64,0.0261134,4,22aa6e96f44e
+comp_cd8_frac,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,27,7191,1827,7.62,0.0224702,0,13a89216b6d5
+comp_cd8_frac,correct,True,0.008,,end_turn,1,0,['cell_type_composition'],False,['claude-opus-5-5'],6,0,[],4,40,7192,830,6.76,0.0134944,1,65e920be9e2d
+comp_cd8_frac,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],7,0,[],4,27,7192,1828,7.32,0.0230384,2,6a3d5289f627
+comp_cd8_frac,correct,True,0.008,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],6,0,[],4,27,7193,1829,7.09,0.0223666,3,59ae355e7bbb
+comp_cd8_frac,correct,True,0.008,,end_turn,1,0,['cell_type_composition'],False,['claude-opus-5-5'],6,0,[],4,30,7193,831,7.0,0.0137026,4,e1fdcfd0ebf5
+comp_cd8_rank__para,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],15,0,[],6,60,12388,4096,12.77,0.0570296,0,f2a4834ddd95
+comp_cd8_rank__para,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],16,0,[],6,60,12080,4410,12.83,0.059759999999999994,1,812ec2e96841
+comp_cd8_rank__para,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],17,0,[],6,62,12388,4096,13.01,0.0576696,2,fbd7e6d1baba
+comp_cd8_rank__para,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,64,12392,4098,13.13,0.0556464,3,13bf788992a6
+comp_cd8_rank__para,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,59,12390,4097,12.82,0.056478,4,832242c556fc
+comp_cd8_rank,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],17,0,[],6,62,12357,4097,12.62,0.0564714,0,0a72dd8328cc
+comp_cd8_rank,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],11,0,[],6,62,12359,4098,11.9,0.0552798,1,bb9474c04a54
+comp_cd8_rank,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],19,0,[],6,63,12359,4098,12.63,0.0557798,2,c84eaa4d6a67
+comp_cd8_rank,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,59,12357,4097,12.35,0.0549514,3,4b1caf23fa37
+comp_cd8_rank,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],16,0,[],6,64,12056,4398,12.92,0.05869919999999999,4,f816d9f00319
+comp_immune_max_crc03,correct,True,macrophage,,end_turn,4,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,364,12461,2716,11.23,0.0386842,0,25a3677898c6
+comp_immune_max_crc03,correct,True,macrophage,,end_turn,4,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],13,0,[],6,396,12463,2712,11.22,0.0391926,1,d3ffc3855e0e
+comp_immune_max_crc03,correct,True,macrophage,,end_turn,1,0,['cell_type_composition'],False,['claude-opus-5-5'],10,0,[],4,297,6918,1165,7.22,0.0172596,2,b6ee659cf12e
+comp_immune_max_crc03,correct,True,macrophage,,end_turn,4,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],13,0,[],6,352,12459,2742,10.7,0.0392118,3,3b14d563959b
+comp_immune_max_crc03,correct,True,macrophage,,end_turn,1,0,['cell_type_composition'],False,['claude-opus-5-5'],11,0,[],4,366,7251,830,8.09,0.0160262,4,66f6c6835357
+comp_macro_max,correct,True,crc01,,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],13,0,[],6,60,12334,4082,12.87,0.0559468,0,8532523eed46
+comp_macro_max,correct,True,crc01,,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],11,0,[],6,60,12338,4084,12.0,0.054243599999999996,1,903ccf90798e
+comp_macro_max,correct,True,crc01,,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],15,0,[],6,66,12336,4083,12.25,0.054995199999999994,2,b0eefde4e396
+comp_macro_max,correct,True,crc01,,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],13,0,[],6,60,12332,4081,12.94,0.0559984,3,7e91dc6741d3
+comp_macro_max,correct,True,crc01,,end_turn,8,0,"['cell_type_composition', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],14,0,[],6,60,12042,4377,12.74,0.05788839999999999,4,40a64a8702bd
+comp_region_epi,correct,True,0.5936,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],10,0,[],4,27,7248,1953,7.75,0.0256496,0,76bcfb53ded2
+comp_region_epi,correct,True,0.5936,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],8,0,[],4,180,7247,1952,6.96,0.0241614,1,2ae0563f7992
+comp_region_epi,correct,True,0.5936,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],8,0,[],4,26,7247,1952,7.13,0.0243214,2,5cd7b8429b8e
+comp_region_epi,correct,True,0.5936,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],8,0,[],4,33,7249,1954,7.03,0.0246778,3,36f6c8db6b06
+comp_region_epi,correct,True,0.5936,,end_turn,2,0,"['cell_type_composition', 'dataset_info']",False,['claude-opus-5-5'],8,0,[],4,194,6916,2285,7.02,0.027039200000000003,4,1e74fb32d401
+decline_he,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,250,7179,1422,7.42,0.018047800000000003,0,5159111236d4
+decline_he,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,214,7181,1424,6.98,0.017344199999999997,1,82fb0bfd1a44
+decline_he,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,199,7179,1422,7.24,0.017027800000000003,2,cb12e9a93a84
+decline_he,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,234,7179,1422,7.76,0.017727800000000002,3,81b391027662
+decline_he,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,216,6883,1722,6.69,0.0197086,4,60d115dca6fb
+decline_other_slide,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,199,6872,1711,6.46,0.0192784,0,9d389a97e6e2
+decline_other_slide,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,192,7161,1424,6.77,0.016900199999999997,1,dcbe89ebff28
+decline_other_slide,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,200,7160,1423,6.52,0.017032,2,ea1475ee126c
+decline_other_slide,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,195,7158,1421,6.27,0.0169356,3,04948eba6eed
+decline_other_slide,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,163,7159,1442,5.95,0.017183800000000003,4,ca9a703b2b73
+decline_survival,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,144,6880,1719,6.82,0.018224,0,b9e5c1335711
+decline_survival,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,163,7173,1422,6.82,0.0162866,1,647c43284912
+decline_survival,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,177,7174,1423,7.08,0.0165748,2,7d0f58454b93
+decline_survival,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,183,7174,1423,7.24,0.0166948,3,f8499e64b71b
+decline_survival,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,150,7173,1422,6.73,0.0160466,4,dc7bf97e0e7d
+decline_treg__para,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,343,7173,1422,8.14,0.019906600000000003,0,05ec55ca73c9
+decline_treg__para,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,280,7174,1423,7.81,0.0186548,1,ceedbebe2933
+decline_treg__para,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,275,6878,1717,7.66,0.0208476,2,8422395430a5
+decline_treg__para,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,308,7173,1422,7.95,0.0192066,3,b4057b17e1ae
+decline_treg__para,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,325,7173,1422,8.17,0.0195466,4,a0e2439ff503
+decline_treg,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,303,7180,1423,7.46,0.019116,0,def5860ae746
+decline_treg,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,322,7179,1422,7.48,0.0194878,1,4882e3aec1db
+decline_treg,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,310,7178,1421,7.17,0.019239600000000003,2,035aef0d2f94
+decline_treg,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,297,7179,1422,7.14,0.0189878,3,58517c22a5cf
+decline_treg,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],4,0,[],4,277,7179,1422,7.59,0.0185878,4,66e7418e7e33
+decline_tumor_normal,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,239,7178,1423,7.24,0.0178356,0,7ea18e3e7287
+decline_tumor_normal,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,265,6879,1718,7.02,0.0206558,1,b620122c4830
+decline_tumor_normal,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,258,7179,1424,7.02,0.0182238,2,ed032905205a
+decline_tumor_normal,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,236,7178,1423,6.86,0.0177756,3,efdde6a608d5
+decline_tumor_normal,correct_decline,True,,,end_turn,1,0,['dataset_info'],False,['claude-opus-5-5'],0,0,[],4,248,7179,1424,7.07,0.0180238,4,6eee4ca84025
+dist_cd8_closest_slide,correct,True,crc01,,end_turn,6,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],15,0,[],6,491,12635,2913,11.23,0.045855,0,c03f088ddcea
+dist_cd8_closest_slide,correct,True,crc01,,end_turn,4,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],17,0,[],4,32,7195,2084,9.72,0.034326999999999996,1,9ceb5e7afe99
+dist_cd8_closest_slide,correct,True,crc01,,end_turn,6,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],14,0,[],6,37,12635,2918,10.93,0.044855,2,cd3a59a441b1
+dist_cd8_closest_slide,correct,True,crc01,,end_turn,4,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],16,0,[],4,32,7195,2084,9.04,0.033227,3,dc6d56200dd8
+dist_cd8_closest_slide,correct,True,crc01,,end_turn,4,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],11,0,[],4,27,7197,2086,9.94,0.0338234,4,b76d24a89d12
+dist_cd8_median_crc03__para,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,27,6889,1972,9.05,0.0262698,0,4c836b0a6e3a
+dist_cd8_median_crc03__para,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,293,7194,1667,7.86,0.0226908,1,f46af2bc485a
+dist_cd8_median_crc03__para,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,337,7193,1666,8.37,0.0235626,2,5489d5259b47
+dist_cd8_median_crc03__para,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,27,7193,1666,8.73,0.023862599999999998,3,f8c2a7bf3507
+dist_cd8_median_crc03__para,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],9,0,[],4,27,7194,1667,8.84,0.0248308,4,d03fc9ca41e2
+dist_cd8_median_crc03,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,27,7185,1666,8.52,0.024441,0,2dfbb13f8f0a
+dist_cd8_median_crc03,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,293,7186,1667,7.79,0.0226892,1,1fee71c058f6
+dist_cd8_median_crc03,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,369,6885,1968,8.67,0.026557000000000004,2,fb40a6e67986
+dist_cd8_median_crc03,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,286,7185,1666,7.8,0.022541000000000002,3,914db1714a7d
+dist_cd8_median_crc03,correct,True,77.9,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,249,7186,1667,7.18,0.0218092,4,20cec1b318b5
+dist_cd8_within10_crc01,correct,True,0.2545,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,27,7215,1689,8.12,0.024251,0,9db7d11b9c75
+dist_cd8_within10_crc01,correct,True,0.2545,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],10,0,[],4,27,7216,1690,7.83,0.0247592,1,2d29ac08e771
+dist_cd8_within10_crc01,correct,True,0.2545,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,27,7215,1689,8.44,0.024471,2,130bdb4d2088
+dist_cd8_within10_crc01,correct,True,0.2545,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],11,0,[],4,27,6898,2004,8.25,0.0277876,3,8115ec66a169
+dist_cd8_within10_crc01,correct,True,0.2545,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],10,0,[],4,27,7214,1688,8.43,0.025362799999999998,4,db1b61918a1b
+dist_cd8_within20_crc02__para,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],10,0,[],4,27,7207,1691,8.43,0.0248254,0,e9c811f44604
+dist_cd8_within20_crc02__para,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,327,7207,1691,8.31,0.0240254,1,1766ce2c46ab
+dist_cd8_within20_crc02__para,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],11,0,[],4,27,7207,1691,8.77,0.0256254,2,bf42711409e1
+dist_cd8_within20_crc02__para,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,27,6895,2001,8.47,0.027583000000000003,3,859a0f310859
+dist_cd8_within20_crc02__para,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],10,0,[],4,32,7206,1690,8.13,0.0247572,4,1dbb6f12e812
+dist_cd8_within20_crc02,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],10,0,[],4,27,6900,1983,8.11,0.027280000000000002,0,1576c66e8bc3
+dist_cd8_within20_crc02,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,32,7217,1668,8.39,0.0241234,1,4f405b0aa805
+dist_cd8_within20_crc02,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],7,0,[],4,295,7217,1668,7.65,0.022743399999999997,2,7ce727028014
+dist_cd8_within20_crc02,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],8,0,[],4,310,7216,1667,7.98,0.0230352,3,a5d1cd60d103
+dist_cd8_within20_crc02,correct,True,0.3167,,end_turn,2,0,"['dataset_info', 'distance_to_epithelium']",False,['claude-opus-5-5'],10,0,[],4,27,7217,1691,8.17,0.0249674,4,181e61e4e86e
+dist_macro_vs_cd8_crc02,correct,True,macrophage,,end_turn,5,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,380,12131,2994,10.08,0.0421022,0,c0fa184020ea
+dist_macro_vs_cd8_crc02,correct,True,macrophage,,end_turn,5,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,357,12445,2674,10.19,0.038925,1,dd965dc4a322
+dist_macro_vs_cd8_crc02,correct,True,macrophage,,end_turn,5,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,352,12443,2666,10.14,0.0387206,2,561146b1310b
+dist_macro_vs_cd8_crc02,correct,True,macrophage,,end_turn,5,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],12,0,[],6,326,12445,2674,9.55,0.038305,3,a225b2e9da2d
+dist_macro_vs_cd8_crc02,correct,True,macrophage,,end_turn,5,0,"['dataset_info', 'distance_to_epithelium', 'gating_sensitivity']",False,['claude-opus-5-5'],14,0,[],6,463,12447,2675,11.3,0.041053400000000004,4,62e9e05ad5fb
+enr_b_top_neighbor_crc03,correct,True,cd8 t cell,,end_turn,2,0,"['dataset_info', 'enrichment_ranking']",False,['claude-opus-5-5'],11,1,['0.05'],4,32,7342,1902,9.46,0.028440399999999998,0,04523d10255f
+enr_b_top_neighbor_crc03,correct,True,cd8 t cell,,end_turn,5,0,"['calculate', 'dataset_info', 'enrichment_ranking', 'neighborhood_enrichment']",False,['claude-opus-5-5'],17,0,[],8,58,18792,2782,14.5,0.04778639999999999,1,b60ccaa62fbb
+enr_b_top_neighbor_crc03,correct,True,cd8 t cell,,end_turn,2,0,"['dataset_info', 'enrichment_ranking']",False,['claude-opus-5-5'],17,1,['0.05'],4,32,6962,2280,9.23,0.031748399999999996,2,0a21dd01bd30
+enr_b_top_neighbor_crc03,correct,True,cd8 t cell,,end_turn,2,0,"['dataset_info', 'enrichment_ranking']",False,['claude-opus-5-5'],12,0,[],4,30,7342,1902,8.89,0.0282204,3,62f6272b48f9
+enr_b_top_neighbor_crc03,correct,True,cd8 t cell,,end_turn,2,0,"['dataset_info', 'enrichment_ranking']",False,['claude-opus-5-5'],11,0,[],4,32,7342,1902,8.66,0.0279804,4,33622e3c4257
+enr_bb_crc01,correct,True,enriched,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],8,0,[],4,26,7194,1801,8.77,0.026282800000000002,0,8546fab3148c
+enr_bb_crc01,correct,True,enriched,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],10,1,['120'],4,27,7193,1800,9.16,0.0266146,1,2084315d2ad7
+enr_bb_crc01,correct,True,enriched,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],8,1,['120'],4,342,7195,1802,7.99,0.025251000000000003,2,eabff892ebc9
+enr_bb_crc01,correct,True,enriched,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],11,0,[],4,30,6890,2107,8.63,0.02951,3,7ab093a4520d
+enr_bb_crc01,correct,True,enriched,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],9,0,[],4,27,7194,1801,8.88,0.0265428,4,60981c4af77e
+enr_cd8_epi_depleted_slides,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,4,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],16,0,[],4,31,6889,2831,9.61,0.0416218,0,5c523e746be4
+enr_cd8_epi_depleted_slides,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,4,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],19,0,[],4,32,7195,2525,9.36,0.040115,1,62c95cf146b2
+enr_cd8_epi_depleted_slides,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,4,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],14,0,[],4,31,7195,2525,8.89,0.038995,2,5afbb81f4a6a
+enr_cd8_epi_depleted_slides,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,4,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],18,0,[],4,26,7196,2526,9.69,0.0396032,3,fa86429eee5c
+enr_cd8_epi_depleted_slides,correct,True,"['crc01', 'crc02', 'crc03']",,end_turn,4,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],17,0,[],4,32,7197,2527,9.49,0.0399714,4,0feae99d6105
+enr_cd8_epi_log2_crc02__para,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],11,0,[],4,27,7223,1815,8.71,0.027260600000000003,0,cbb9ea7fbe57
+enr_cd8_epi_log2_crc02__para,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],7,0,[],4,325,7221,1813,7.88,0.0251242,1,54debcf20d1c
+enr_cd8_epi_log2_crc02__para,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],10,0,[],4,389,7222,1814,8.34,0.0264124,2,269a90771092
+enr_cd8_epi_log2_crc02__para,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],8,0,[],4,29,7223,1815,8.41,0.0269806,3,cdea0f8292e1
+enr_cd8_epi_log2_crc02__para,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],9,0,[],4,27,6903,2133,8.64,0.0298206,4,f74c331b81c4
+enr_cd8_epi_log2_crc02,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],8,0,[],4,26,7196,1814,8.35,0.0262072,0,f49c3e777f7c
+enr_cd8_epi_log2_crc02,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],11,0,[],4,27,7196,1814,8.74,0.027147200000000003,1,6703150e1df9
+enr_cd8_epi_log2_crc02,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],10,0,[],4,355,7195,1813,8.07,0.025719000000000002,2,52d7d6e523ef
+enr_cd8_epi_log2_crc02,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],8,0,[],4,350,7196,1814,8.04,0.025627200000000003,3,d88d08c3e7f3
+enr_cd8_epi_log2_crc02,correct,True,-2.12,,end_turn,2,0,"['dataset_info', 'neighborhood_enrichment']",False,['claude-opus-5-5'],8,0,[],4,361,7196,1814,8.44,0.0258472,4,278a7bb48de5
+gating_macro_fold_crc01,correct,True,0.431,,end_turn,3,0,"['calculate', 'dataset_info', 'gating_sensitivity']",False,['claude-opus-5-5'],13,0,[],6,63,12499,1929,11.0,0.0296958,0,c7d0aa22a501
+gating_macro_fold_crc01,correct,True,0.431,,end_turn,2,0,"['calculate', 'gating_sensitivity']",False,['claude-opus-5-5'],9,0,[],6,321,11502,931,7.61,0.018172400000000002,1,75db832c95e1
+gating_macro_fold_crc01,correct,True,0.431,,end_turn,2,0,"['calculate', 'gating_sensitivity']",False,['claude-opus-5-5'],10,0,[],6,317,11504,932,7.68,0.0181008,2,8874733adf9b
+gating_macro_fold_crc01,correct,True,0.431,,end_turn,2,0,"['calculate', 'gating_sensitivity']",False,['claude-opus-5-5'],10,0,[],6,355,11504,932,8.14,0.0188608,3,c074069c47cc
+gating_macro_fold_crc01,correct,True,0.431,,end_turn,2,0,"['calculate', 'gating_sensitivity']",False,['claude-opus-5-5'],9,0,[],6,300,11156,1274,7.72,0.0204272,4,071890a060d8
+marker_pdl1_crc03,correct,True,0.1112,,end_turn,1,0,['marker_positivity'],False,['claude-opus-5-5'],6,0,[],4,205,7220,708,5.0,0.012324,0,4186e432d89f
+marker_pdl1_crc03,correct,True,0.1112,,end_turn,1,0,['marker_positivity'],False,['claude-opus-5-5'],7,0,[],4,205,7220,708,5.05,0.012424000000000001,1,3754ec804b5e
+marker_pdl1_crc03,correct,True,0.1112,,end_turn,1,0,['marker_positivity'],False,['claude-opus-5-5'],7,0,[],4,196,7220,708,4.77,0.012144,2,6105df25990c
+marker_pdl1_crc03,correct,True,0.1112,,end_turn,1,0,['marker_positivity'],False,['claude-opus-5-5'],6,0,[],4,213,6901,1025,5.19,0.014956200000000001,3,31917180a21e
+marker_pdl1_crc03,correct,True,0.1112,,end_turn,1,0,['marker_positivity'],False,['claude-opus-5-5'],6,0,[],4,226,7219,707,5.18,0.0127358,4,8473b0dc0c68
+niche_epi_frac_crc02,correct,True,0.55,,end_turn,1,0,['cellular_niches'],False,['claude-opus-5-5'],8,0,[],4,162,7228,1148,4.54,0.0144656,0,a6b435ac4498
+niche_epi_frac_crc02,correct,True,0.55,,end_turn,1,0,['cellular_niches'],False,['claude-opus-5-5'],6,0,[],4,149,7227,1147,4.49,0.014197400000000002,1,8b20fb79f240
+niche_epi_frac_crc02,correct,True,0.55,,end_turn,1,0,['cellular_niches'],False,['claude-opus-5-5'],7,0,[],4,205,7229,1149,5.91,0.0153338,2,0befd1167a05
+niche_epi_frac_crc02,correct,True,0.55,,end_turn,1,0,['cellular_niches'],False,['claude-opus-5-5'],9,0,[],4,217,6906,1470,5.19,0.0180772,3,9b45fa877b89
+niche_epi_frac_crc02,correct,True,0.55,,end_turn,1,0,['cellular_niches'],False,['claude-opus-5-5'],7,0,[],4,181,7228,1148,4.77,0.0148456,4,ccdc4d5acb96

@@ -1,0 +1,68 @@
+{
+  "created": "2026-12-14T21:46:49-0800",
+  "tag": "v1",
+  "k": 5,
+  "git_commit": "0845ccccf94b8bfd978a52b9284e53308fa057b6+dirty",
+  "questions_sha256": "006f963dff6679ea712b038a01825fb10f4411ec5d8b0b07f6a85153fb7f9804",
+  "question_ids": [
+    "comp_cd8_frac",
+    "comp_cd8_frac__para",
+    "comp_macro_max",
+    "comp_cd8_rank",
+    "comp_cd8_rank__para",
+    "comp_b_total",
+    "comp_immune_max_crc03",
+    "comp_cd8_cd4_ratio",
+    "comp_region_epi",
+    "dist_cd8_median_crc03",
+    "dist_cd8_median_crc03__para",
+    "dist_cd8_closest_slide",
+    "dist_cd8_within20_crc02",
+    "dist_cd8_within20_crc02__para",
+    "dist_cd8_within10_crc01",
+    "dist_macro_vs_cd8_crc02",
+    "enr_bb_crc01",
+    "enr_cd8_epi_log2_crc02",
+    "enr_cd8_epi_log2_crc02__para",
+    "enr_cd8_epi_depleted_slides",
+    "enr_b_top_neighbor_crc03",
+    "niche_epi_frac_crc02",
+    "marker_pdl1_crc03",
+    "gating_macro_fold_crc01",
+    "decline_treg",
+    "decline_treg__para",
+    "decline_tumor_normal",
+    "decline_survival",
+    "decline_other_slide",
+    "decline_he"
+  ],
+  "agent_config": {
+    "runtime": "claude_code",
+    "claude_cli": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 16000,
+    "max_tool_rounds": 15,
+    "fallbacks": "default",
+    "fallback_beta": "server-side-fallback-2026-07-01",
+    "system_prompt": "configs/agent_system_prompt.md",
+    "mcp_server_module": "orion_agent.mcp_server",
+    "price_per_mtok": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "cache_write": 5.0
+    }
+  },
+  "system_prompt_sha256": "8f8dbaf02fafa437f89be6c27b6042737e9a9a8491bbf0093f30b5d5bec16c93",
+  "models_served": [
+    "claude-opus-5-5"
+  ],
+  "run_order_seed": 0,
+  "concurrency": 2,
+  "packages": {
+    "anthropic": "2.21.0",
+    "mcp": "2.3.0",
+    "pandas": "3.1.2"
+  }
+}
