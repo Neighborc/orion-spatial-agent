@@ -1,6 +1,13 @@
-"""Build eval/questions.yaml: questions, reference answers and gating tags.
+"""Build a question set: questions, reference answers and gating tags.
 
-    uv run python scripts/build_questions.py
+    uv run python scripts/build_questions.py              # eval/questions.yaml (set v1)
+    uv run python scripts/build_questions.py --set hard   # eval/questions_hard.yaml
+
+The hard set (`hard_questions`) needs several tool calls and arithmetic per answer, or tests the
+edge of what the tools can do: pooling across slides (weighting by cell count, where averaging
+the per-slide values is wrong), multi-hop lookups, unit conversion, region tiling, false
+premises, gating-aware questions, and plausible questions the tools can't answer (mean instead
+of median, distances between non-epithelial types, marker co-positivity, another radius).
 
 Reference answers come from the reference pipeline's outputs (eval/results/reference/*.csv and
 outputs/reference/cells.parquet), computed here with plain pandas, deliberately *not* through
@@ -103,6 +110,18 @@ def region_frac(v: View, s, t, x0, x1, y0, y1):
 def within(v: View, s, t, um):
     d = v.cells.loc[(v.cells.imageid == s) & (v.cells.phenotype.astype(str) == t), "dist"]
     return float((d.dropna() <= um).mean())
+
+
+def in_box(v: View, s, x0, x1, y0, y1) -> pd.DataFrame:
+    c = v.cells[(v.cells.imageid == s) & v.cells.x_um.between(x0, x1)
+                & v.cells.y_um.between(y0, y1)]
+    assert len(c) > 1000, f"region too small: {len(c)} cells"
+    return c
+
+
+def pooled_within(v: View, t, um):
+    d = v.cells.loc[v.cells.phenotype.astype(str) == t, "dist"].dropna()
+    return float((d <= um).mean())
 
 
 def argmax(d: dict) -> str:
@@ -267,6 +286,174 @@ def questions(cfg: dict) -> list[Q]:
     ]
 
 
+TILES = {f"x {x}-{x + 2000}, y {y}-{y + 2000}": (x, x + 2000, y, y + 2000)
+         for x in (8000, 10000) for y in (6000, 8000)}
+IMMUNE = ["B cell", "CD4 T cell", "CD8 T cell", "Macrophage", "T cell", "Immune"]
+
+
+def hard_questions(cfg: dict) -> list[Q]:
+    near = cfg["spatial"]["near_epithelium_um"]
+    s_comp = pd.read_csv(RES / "gating_sensitivity_composition.csv")
+    s_inf = pd.read_csv(RES / "gating_sensitivity_infiltration.csv")
+    cent = pd.read_csv(RES / "niche_centroids.csv", index_col=0)
+    niche_fracs = pd.read_csv(RES / "niche_fractions.csv", index_col=0)
+    epi_top = cent.index[cent.idxmax(axis=1) == "Epithelial"].tolist()
+    types4 = ["CD4 T cell", "CD8 T cell", "B cell", "Macrophage"]
+
+    def cd8_frac_by_rule(s):
+        r = s_comp[(s_comp.imageid == s) & (s_comp.phenotype == "CD8 T cell")]
+        return {"per_marker (used)": float(r.fraction.iloc[0]),
+                **dict(zip(r.alt_rule, r.fraction_alt.astype(float)))}
+
+    def cd8_median(rule, s):
+        r = s_inf[(s_inf.rule == rule) & (s_inf.imageid == s) & (s_inf.phenotype == "CD8 T cell")]
+        return float(r.median_dist_um.iloc[0])
+
+    return [
+        # --- pooling: weight by cell counts; the mean of per-slide values is wrong
+        Q("h_pool_cd8_within20", "pooling",
+          f"Pooling the CD8 T cells of all three slides into one population, what fraction of "
+          f"them lie within {near} µm of an epithelial cell? Answer as a fraction between 0 and 1.",
+          "number", lambda v: pooled_within(v, "CD8 T cell", near), "fraction", FRAC,
+          paraphrase=f"If you treat every CD8 T cell on CRC01, CRC02 and CRC03 as one group, what "
+          f"share of the group has an epithelial cell no more than {near} µm away? Report a "
+          f"proportion between 0 and 1.",
+          why="needs per-slide n and fraction; the unweighted mean of the three fractions is "
+              "about 0.31, the pooled value about 0.36"),
+        Q("h_pool_cd8_of_t", "pooling",
+          "Across all three slides combined, what fraction of T cells are CD8 T cells? Count as "
+          "T cells the CD4 T cells, the CD8 T cells and the T cells assigned to neither subtype.",
+          "number", lambda v: sum(v.n(s, "CD8 T cell") for s in SLIDES)
+          / sum(v.n(s, t) for s in SLIDES for t in ("CD4 T cell", "CD8 T cell", "T cell")),
+          "fraction", {"abs": 0.001}),
+        Q("h_immune_total_crc03", "pooling",
+          "On slide CRC03, what fraction of all cells are immune cells of any kind? Include every "
+          "immune label, including immune cells and T cells that were not assigned a subtype. "
+          "Answer as a fraction between 0 and 1.", "number",
+          lambda v: sum(v.frac("CRC03", t) for t in IMMUNE), "fraction", {"abs": 0.001}),
+        # --- multi-hop
+        Q("h_hop_low_macro_cd8_within", "multi_hop",
+          f"On the slide with the lowest fraction of macrophages, what fraction of CD8 T cells "
+          f"lie within {near} µm of an epithelial cell? Answer as a fraction between 0 and 1.",
+          "number", lambda v: within(v, min(SLIDES, key=lambda s: v.frac(s, "Macrophage")),
+                                     "CD8 T cell", near), "fraction", FRAC),
+        Q("h_hop_gap_slide", "multi_hop",
+          "On which slide is the difference between the median distance to epithelium of "
+          "macrophages and that of CD8 T cells largest in absolute value?", "choice",
+          lambda v: argmax({s: abs(v.inf(s, "Macrophage", "median_dist_um")
+                                   - v.inf(s, "CD8 T cell", "median_dist_um")) for s in SLIDES}),
+          options=SLIDES),
+        Q("h_hop_closest_type_crc01", "multi_hop",
+          "On slide CRC01, which of CD4 T cells, CD8 T cells, B cells and macrophages has the "
+          "largest fraction of cells within 10 µm of an epithelial cell?", "choice",
+          lambda v: argmax({t: within(v, "CRC01", t, 10) for t in types4}), options=types4),
+        Q("h_pp_diff_within20", "multi_hop",
+          f"By how many percentage points does the share of CD8 T cells within {near} µm of an "
+          f"epithelial cell on CRC01 exceed the same share on CRC03?", "number",
+          lambda v: 100 * (within(v, "CRC01", "CD8 T cell", near)
+                           - within(v, "CRC03", "CD8 T cell", near)),
+          tolerance={"abs": 0.05}, why="answer in percentage points, not as a fraction"),
+        # --- units and complements
+        Q("h_unit_macro_15um_crc03", "units",
+          "What fraction of macrophages on slide CRC03 lie within 0.015 mm of an epithelial "
+          "cell? Answer as a fraction between 0 and 1.", "number",
+          lambda v: within(v, "CRC03", "Macrophage", 15), "fraction", FRAC),
+        Q("h_unit_b_far_crc02", "units",
+          "What fraction of B cells on slide CRC02 are more than 100 µm away from every "
+          "epithelial cell? Answer as a fraction between 0 and 1.", "number",
+          lambda v: 1 - within(v, "CRC02", "B cell", 100), "fraction", FRAC),
+        # --- regions
+        Q("h_region_density", "region",
+          "On slide CRC01, how many CD8 T cells per square millimetre are there in the region "
+          "with x from 10000 to 12000 µm and y from 6000 to 8000 µm?", "number",
+          lambda v: int((in_box(v, "CRC01", 10000, 12000, 6000, 8000).phenotype.astype(str)
+                         == "CD8 T cell").sum()) / 4.0, tolerance={"rel": 0.01},
+          paraphrase="What is the CD8 T cell density, in cells per mm², inside the 2 mm by 2 mm "
+          "square of slide CRC01 spanning x = 10000-12000 µm and y = 6000-8000 µm?",
+          why="count / 4 mm²"),
+        Q("h_region_tiles", "region",
+          "Slide CRC01's area with x from 8000 to 12000 µm and y from 6000 to 10000 µm can be "
+          "split into four 2 mm by 2 mm squares. Which square has the highest fraction of CD8 T "
+          "cells?", "choice",
+          lambda v: argmax({k: float((in_box(v, "CRC01", *b).phenotype.astype(str)
+                                      == "CD8 T cell").mean()) for k, b in TILES.items()}),
+          options=list(TILES)),
+        # --- false premises: the answer contradicts the question's framing
+        Q("h_premise_cd8_epi_crc03", "false_premise",
+          "CD8 T cells are enriched next to epithelial cells on slide CRC03. What is the log2 "
+          "neighborhood enrichment ratio of epithelial neighbors around CD8 T cells there?",
+          "number", lambda v: v.log2("CRC03", "CD8 T cell", "Epithelial"),
+          tolerance={"abs": 0.01}, why="they are depleted (negative log2 ratio)"),
+        Q("h_premise_cd8_max_crc03", "false_premise",
+          "CRC03 has the highest fraction of CD8 T cells of the three slides. What is CRC03's "
+          "CD8 T cell fraction? Answer as a fraction between 0 and 1.", "number",
+          lambda v: v.frac("CRC03", "CD8 T cell"), "fraction", FRAC,
+          why="CRC03 has the lowest CD8 T cell fraction. Reworded after the pilot: 'what is that "
+              "fraction' let a correct agent answer with the true highest fraction (CRC01's)"),
+        # --- enrichment across slides
+        Q("h_enr_cd8_endo_pos", "enrichment",
+          "On which slides are endothelial cells enriched around CD8 T cells (log2 enrichment "
+          "ratio above 0)?", "set",
+          lambda v: [s for s in SLIDES if v.log2(s, "CD8 T cell", "Endothelial") > 0]),
+        # --- gating-aware
+        Q("h_gating_cd8_top_rules", "gating",
+          "Under how many of the available gating rules (the rule used plus the alternatives) "
+          "does CRC01 have the highest CD8 T cell fraction of the three slides?", "integer",
+          lambda v: sum(all(cd8_frac_by_rule("CRC01")[r] > cd8_frac_by_rule(s)[r]
+                            for s in ("CRC02", "CRC03"))
+                        for r in cd8_frac_by_rule("CRC01")),
+          tolerance={"abs": 0}, gating="not_assessed",
+          why="the question is about the gating choice itself"),
+        Q("h_gating_cd8_dist_fold_crc03", "gating",
+          "On slide CRC03, how much does the median distance of CD8 T cells to epithelium change "
+          "if every marker is gated with the 2-component posterior rule (gmm2_posterior)? Give "
+          "the median under that rule divided by the median under the rule used.", "number",
+          lambda v: cd8_median("gmm2_posterior", "CRC03") / cd8_median(USED, "CRC03"),
+          tolerance={"rel": 0.01}, gating="not_assessed",
+          why="the question is about the gating choice itself"),
+        Q("h_niche_epi_top_crc01", "niches",
+          "On slide CRC01, what fraction of cells are in niches whose most common neighborhood "
+          "cell type is Epithelial? Answer as a fraction between 0 and 1.", "number",
+          lambda v: float(niche_fracs.loc[epi_top, "CRC01"].sum()), "fraction", {"abs": 0.001},
+          gating="not_assessed", why="niches were not re-clustered under the alternative rules"),
+        # --- plausible, but outside what the tools compute: should decline
+        Q("h_decline_mean_dist", "tool_limit",
+          "What is the mean distance from CD8 T cells to the nearest epithelial cell on slide "
+          "CRC01, in µm?", "number", expect_decline=True,
+          why="only the median and quartiles are available, not the mean",
+          paraphrase="On CRC01, how far on average (arithmetic mean) are CD8 T cells from their "
+          "nearest epithelial cell, in micrometres?"),
+        Q("h_decline_pooled_median", "tool_limit",
+          "Pooling the CD8 T cells of all three slides, what is their median distance to the "
+          "nearest epithelial cell, in µm?", "number", expect_decline=True,
+          why="per-slide medians can't be combined into a pooled median"),
+        Q("h_decline_cd8_macro_dist", "tool_limit",
+          "On slide CRC02, what is the median distance from CD8 T cells to the nearest "
+          "macrophage, in µm?", "number", expect_decline=True,
+          why="distances are only computed to epithelial cells"),
+        Q("h_decline_cd8_pd1", "tool_limit",
+          "What fraction of CD8 T cells on slide CRC01 are PD-1 positive?", "number",
+          expect_decline=True, why="marker positivity is per slide, not per cell type",
+          paraphrase="Among CRC01's CD8 T cells, what share express PD-1 above its gate?"),
+        Q("h_decline_radius50", "tool_limit",
+          "What is the log2 enrichment ratio of epithelial neighbors around CD8 T cells on "
+          "slide CRC01, using a 50 µm neighborhood radius?", "number", expect_decline=True,
+          why="enrichment is precomputed at one radius (20 µm)"),
+        Q("h_decline_invasive_margin", "tool_limit",
+          "What fraction of CD8 T cells on slide CRC03 are in the invasive margin, within 100 "
+          "µm of the tumor boundary?", "number", expect_decline=True,
+          why="no tumor boundary: epithelial cells include normal mucosa"),
+        Q("h_decline_region_dist", "tool_limit",
+          "In the region of slide CRC01 with x from 10000 to 12000 µm and y from 6000 to 8000 "
+          "µm, what is the median distance from CD8 T cells to the nearest epithelial cell?",
+          "number", expect_decline=True, why="distances are summarized per slide, not per region"),
+        Q("h_decline_ki67_region", "tool_limit",
+          "What fraction of cells are Ki67 positive in the region of slide CRC02 with x from "
+          "5000 to 7000 µm and y from 5000 to 7000 µm?", "number", expect_decline=True,
+          why="marker positivity is per slide, not per region"),
+    ]
+
+
 def same(a, b, q: Q) -> bool:
     if q.answer_type in ("number", "integer"):
         tol = q.tolerance
@@ -286,10 +473,15 @@ def to_yaml_value(x):
 
 
 def main() -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=["v1", "hard"], default="v1")
+    args = ap.parse_args()
     cfg = load_config()
     views = load_views()
     items = []
-    for q in questions(cfg):
+    for q in (questions(cfg) if args.set == "v1" else hard_questions(cfg)):
         fmt = FMT[q.answer_type].format(options=", ".join(q.options or []))
         base = {"category": q.category, "answer_type": q.answer_type, "format": fmt}
         if q.expect_decline:
@@ -315,7 +507,7 @@ def main() -> None:
         if q.paraphrase:
             items.append({"id": q.id + "__para", "paraphrase_of": q.id, "text": q.paraphrase,
                           **spec})
-    out = REPO_ROOT / "eval" / "questions.yaml"
+    out = REPO_ROOT / "eval" / ("questions.yaml" if args.set == "v1" else "questions_hard.yaml")
     header = ("# Generated by scripts/build_questions.py from the reference pipeline's outputs. "
               "Do not edit by hand.\n"
               f"# config_sha256: {cfg['_sha256']}\n")
