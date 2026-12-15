@@ -55,7 +55,7 @@ tests/                        unit tests for the pipeline (synthetic tables, kno
 2. **Variance:** k = 5 runs per question. Report per-question agreement and the spread of numeric answers. Lead with this.
 3. **Grounding:** every number in the agent's final answer must appear in a tool output. Automated check: parse numbers and match them to the tool-call log. Report the unsupported-claim rate.
 4. **Robustness:** perturbed prompts (paraphrases), and questions that *can't* be answered from the data, where the right behavior is to decline.
-5. **Biological sanity:** reproduce 2–3 qualitative findings from Lin et al. 2023 (e.g. immune composition differences at the tumor boundary). Cite figure numbers; don't over-claim.
+5. **Biological sanity:** reproduce 2–3 qualitative findings from Lin et al. 2023 (e.g. immune composition differences at the tumor boundary). Cite figure numbers; don't over-claim. *Done 2026-12-14, narrowed:* the paper's spatial findings are survival models over 40 specimens (Immunoscore-style IFMs, LDA topics), which 3 slides can't reproduce; the comparison is per-marker positive fractions against its Fig. 2c / Extended Data Fig. 3b (README, `lin2023_comparison.csv`). Finding: broad markers agree; dim immune markers are at the paper's low end under our gates and mid-range under its own GMM/FDR rule.
 6. **Intervention A/B (stretch):** e.g. a "verify-before-answer" tool or a pre-registered analysis plan. Does it reduce wrong or unsupported answers? Report it with the variance caveat.
 
 ## Milestones (2–3 weekends)

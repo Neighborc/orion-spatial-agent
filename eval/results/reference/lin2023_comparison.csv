@@ -1,0 +1,10 @@
+marker,paper_min_pct,paper_median_pct_approx,paper_max_pct,paper_panel,ours_used_min_pct,ours_used_max_pct,ours_lin_fdr_rule_min_pct,ours_lin_fdr_rule_max_pct
+CD8a,1.5,6,26,Fig. 2c,1.6,3.7,5.2,11.6
+CD163,4.0,11,21,Fig. 2c,6.3,17.6,5.7,12.7
+Pan-CK,20.0,45,73,Fig. 2c,62.0,69.6,66.0,74.0
+Ki67,2.0,15,52,Fig. 2c,8.2,12.2,23.1,38.4
+CD45,3.0,30,55,ED Fig. 3b,24.3,37.1,26.8,40.3
+CD68,7.0,10,17,ED Fig. 3b,4.0,6.3,12.5,18.0
+CD20,1.0,5,31,ED Fig. 3b,1.3,3.6,2.0,4.4
+CD4,4.0,11,30,ED Fig. 3b,4.6,6.5,14.7,20.2
+FOXP3,2.0,6,14,ED Fig. 3b,1.7,2.7,6.3,8.7

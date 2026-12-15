@@ -4,7 +4,7 @@
 
 Data: [Orion-CRC](https://zenodo.org/records/7637988) (Lin et al., *Nature Cancer* 2023): same-section H&E + 19-plex immunofluorescence in colorectal cancer.
 
-> 🚧 Work in progress. W1 (reference pipeline), W2 (agent) and W3 (evaluation, first run) are done; the comparison with Lin et al. 2023 is still open. See [DESIGN.md](DESIGN.md).
+> 🚧 Work in progress. W1 (reference pipeline, including the comparison with Lin et al. 2023), W2 (agent) and W3 (evaluation, first run) are done. See [DESIGN.md](DESIGN.md).
 
 ## Reference pipeline (W1)
 
@@ -31,7 +31,26 @@ Current scope: 3 slides (CRC01–03), 4.83M cells after QC (98.3% kept per slide
 Known limitations:
 - "Epithelial" includes normal mucosa as well as tumor; the panel can't separate them.
 - Co-positivity remains under any gate (e.g. only 52% of CD8a+ cells are CD3e+ in CRC03). This is consistent with signal spillover between touching cells.
-- The comparison with Lin et al. 2023 has not been done yet.
+- Our immune-subtype fractions are at the low end of what Lin et al. 2023 report (next section).
+
+**Comparison with Lin et al. 2023** ([`lin2023_comparison.csv`](eval/results/reference/lin2023_comparison.csv)). The paper's per-specimen results are mostly in figures, and its survival models need the 40-specimen cohort, so the comparison is limited to per-marker positive fractions. The paper's values are read by eye from Fig. 2c and Extended Data Fig. 3b: about 30 CRC specimens, not labeled by ID, so CRC01–03 can't be matched to their points (±1 percentage point).
+
+| Marker | Paper, % positive (range, ~median) | Ours, gates used (CRC01–03) | Ours, the paper's own GMM/FDR rule |
+|---|---|---|---|
+| CD45 | 3–55, ~30 | 24–37 | 27–40 |
+| Pan-CK | 20–73, ~45 | 62–70 | 66–74 |
+| CD163 | 4–21, ~11 | 6–18 | 6–13 |
+| CD20 | 1–31, ~5 | 1–4 | 2–4 |
+| Ki-67 | 2–52, ~15 | 8–12 | 23–38 |
+| CD8a | 1.5–26, ~6 | 1.6–3.7 | 5–12 |
+| CD4 | 4–30, ~11 | 4.6–6.5 | 15–20 |
+| CD68 | 7–17, ~10 | 4.0–6.3 | 12–18 |
+| FOXP3 | 2–14, ~6 | 1.7–2.7 | 6–9 |
+
+- **Broad markers agree.** CD45, CD163 and CD20 fall inside the paper's range under every rule. Pan-CK is at the top of it, so these three slides are probably epithelium-rich; our 'Unknown' share (5.6–7.7%) is also below the paper's unidentified-cell range (6.5–42%, median 16%; their Fig. 3c).
+- **Dim immune markers don't, and the gating rule is why.** Under our gates CD8a, CD4, CD68 and FOXP3 sit at or below the paper's lowest specimens. Under the 2-component GMM/FDR rule from the authors' own code, the same slides land mid-range. So our immune-subtype fractions are more conservative than the paper's analysis would give for these slides. We kept our gates because the 2-component rule fails lineage checks on these markers (55–82% of CD8a+ cells also CD4+; [DESIGN.md § Decisions](DESIGN.md#decisions)), but without ground truth that is a judgment, not a result. Between the two rules these four markers' positive fractions differ 2.4–5.2×, so absolute immune fractions here are rule-dependent. The relative answers (which slide has the most CD8 T cells, which sits closest to epithelium, immune depletion next to epithelium) were gating-robust under the alternative rules tested, including the 2-component posterior rule, whose fractions are close to the FDR rule's.
+- **FOXP3 is the paper's noisiest marker too.** Orion and CyCIF FOXP3+ fractions from neighboring sections correlate at only ρ = 0.55, against 0.85–0.94 for the other markers shown (their Extended Data Fig. 3b). That is consistent with our decision not to call Tregs, though the paper does show a Treg cluster (Fig. 2d).
+- **The paper's gating assumption is the thing tested here.** Its methods say the analysis "assumed multimodal log-normal intensity distributions separable using Gaussian mixture models, but this was not formally tested for all specimens"; gates were "confirmed by inspection". The W1 gating analysis is a formal check of that assumption on three slides: most markers are not cleanly bimodal, and the rule choice moves immune fractions more than anything else in the pipeline.
 
 ## Agent evaluation (W2/W3)
 
