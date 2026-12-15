@@ -1,8 +1,8 @@
 {
-  "created": "2026-12-14T21:46:49-0800",
+  "created": "2026-12-14T23:37:33-0800",
   "tag": "v1",
   "k": 5,
-  "git_commit": "0845ccccf94b8bfd978a52b9284e53308fa057b6+dirty",
+  "git_commit": "f19efb8526907fb4e9f6a5fdc77cbe2cd408f3ea+dirty",
   "questions_sha256": "006f963dff6679ea712b038a01825fb10f4411ec5d8b0b07f6a85153fb7f9804",
   "question_ids": [
     "comp_cd8_frac",

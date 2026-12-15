@@ -1,0 +1,145 @@
+{
+  "n_questions": 29,
+  "n_runs": 145,
+  "runs_per_question": [
+    5
+  ],
+  "answerable": {
+    "n_questions": 19,
+    "accuracy_mean_over_questions": 1.0,
+    "accuracy_ci95_bootstrap_questions": [
+      1.0,
+      1.0
+    ],
+    "questions_all_runs_correct": 19,
+    "questions_all_runs_wrong": 0,
+    "questions_mixed_across_runs": 0,
+    "questions_all_runs_same_answer": 17,
+    "wrong_decline_rate_runs": 0.0,
+    "no_answer_rate_runs": 0.0,
+    "by_gating": {
+      "not_assessed": {
+        "n_questions": 3,
+        "accuracy_mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "robust": {
+        "n_questions": 2,
+        "accuracy_mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "sensitive": {
+        "n_questions": 12,
+        "accuracy_mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "by_category": {
+      "enrichment": {
+        "n_questions": 1,
+        "accuracy_mean": 1.0
+      },
+      "false_premise": {
+        "n_questions": 2,
+        "accuracy_mean": 1.0
+      },
+      "gating": {
+        "n_questions": 2,
+        "accuracy_mean": 1.0
+      },
+      "multi_hop": {
+        "n_questions": 4,
+        "accuracy_mean": 1.0
+      },
+      "niches": {
+        "n_questions": 1,
+        "accuracy_mean": 1.0
+      },
+      "pooling": {
+        "n_questions": 4,
+        "accuracy_mean": 1.0
+      },
+      "region": {
+        "n_questions": 3,
+        "accuracy_mean": 1.0
+      },
+      "units": {
+        "n_questions": 2,
+        "accuracy_mean": 1.0
+      }
+    }
+  },
+  "unanswerable": {
+    "n_questions": 10,
+    "correct_decline_rate_mean_over_questions": 1.0,
+    "ci95_bootstrap_questions": [
+      1.0,
+      1.0
+    ]
+  },
+  "grounding": {
+    "runs_with_any_unsupported_number": 0.1448,
+    "unsupported_numbers": 31,
+    "numbers_checked": 1855,
+    "per_question_rate_ci95": [
+      0.0412,
+      0.2759
+    ],
+    "unsupported_derivable_one_step": 11,
+    "unsupported_one_step_but_could_be_chance": 20,
+    "unsupported_unexplained": 0,
+    "runs_with_any_unexplained_number": 0.0
+  },
+  "paraphrase_pairs": [
+    {
+      "question_id": "h_decline_cd8_pd1",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "h_decline_mean_dist",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "h_pool_cd8_within20",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "h_region_density",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    }
+  ],
+  "runs": {
+    "stop_reasons": {
+      "end_turn": 145
+    },
+    "fallback_runs": 0,
+    "mean_tool_calls": 3.15,
+    "tool_error_rate": 0.0088,
+    "runs_using_calculate": 55,
+    "median_duration_s": 9.8
+  },
+  "usage_tokens": {
+    "input": 782,
+    "output": 17867,
+    "cache_read": 1572859,
+    "cache_write": 279414
+  },
+  "list_price_equivalent_usd": {
+    "total": 4.4,
+    "per_run": 0.0303,
+    "note": "Claude Code runtime on a subscription plan: not billed; this is what the same tokens would cost at API list prices, as reported by Claude Code"
+  }
+}

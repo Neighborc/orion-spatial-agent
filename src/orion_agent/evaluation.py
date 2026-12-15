@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    import numpy as np
     import pandas as pd
 
 ANSWER_RE = re.compile(r"<answer>\s*(\{.*?\})\s*</answer>", re.DOTALL)
@@ -129,8 +130,9 @@ def _flatten_numbers(obj) -> list[float]:
         return []
     if isinstance(obj, (int, float)):
         return [float(obj)] if math.isfinite(obj) else []
-    if isinstance(obj, dict):
-        return [x for v in obj.values() for x in _flatten_numbers(v)]
+    if isinstance(obj, dict):   # keys too: "fraction_within_20um" states the 20
+        return [x for k, v in obj.items() for x in _flatten_numbers(v)
+                + [n for _, n, _ in numbers_in(str(k).replace("_", " "))]]
     if isinstance(obj, (list, tuple)):
         return [x for v in obj for x in _flatten_numbers(v)]
     if isinstance(obj, str):
@@ -164,13 +166,69 @@ def is_supported(x: float, decimals: int, traced: list[float]) -> bool:
     return False
 
 
-def grounding(final_text: str, tool_calls: list[dict], question: str) -> dict:
-    """Numbers in the reply that no tool output (or input, or the question) supports."""
+def one_step_values(traced: list[float]) -> np.ndarray:
+    """Every value one arithmetic step from the traced values: a+b, a-b, a*b, a/b for any two
+    of them, 1-a, and sums of three whole numbers (cell counts). Percent scaling is applied by
+    `is_supported`."""
+    import numpy as np
+
+    t = np.unique(np.abs(np.asarray(traced, dtype=float)))
+    t = t[np.isfinite(t)]
+    a, b = np.meshgrid(t, t)
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        pair = np.concatenate([(a + b).ravel(), (a - b).ravel(), (a * b).ravel(),
+                               (a / b).ravel(), 1 - t])
+    ints = t[(t == np.round(t)) & (t > 10)][:200]
+    if len(ints) >= 3:
+        s2 = (ints[:, None] + ints[None, :]).ravel()
+        pair = np.concatenate([pair, (s2[:, None] + ints[None, :]).ravel()])
+    return np.unique(np.abs(pair[np.isfinite(pair)]))
+
+
+def _in_sorted(x: float, decimals: int, vals: np.ndarray) -> bool:
+    import numpy as np
+
+    half = 0.5 * 10 ** -decimals * (1 + 1e-9) + 1e-12
+    for c in (abs(x), abs(x) / 100, abs(x) * 100):
+        i = np.searchsorted(vals, c - half)
+        if i < len(vals) and vals[i] <= c + half:
+            return True
+    return False
+
+
+def grounding(final_text: str, tool_calls: list[dict], question: str,
+              chance_samples: int = 50, max_chance: float = 0.1, seed: int = 0) -> dict:
+    """Numbers in the reply that no tool output (or input, or the question) supports.
+
+    Unsupported numbers are split three ways:
+    - derivable: one arithmetic step from traced values (a sum of counts, a percentage change),
+      and specific enough that a random number of the same size and precision would match with
+      probability <= `max_chance`. Correct, but computed in the model's head, which the system
+      prompt asks it not to do;
+    - unattributable: one step away, but a random number of the same size and precision would
+      often match too (coarse numbers like "about 120x", or sums of counts when the run has
+      many counts on hand), so whether it was derived can't be told;
+    - unexplained: not one step from any traced value."""
+    import numpy as np
+
     traced = traced_values(tool_calls, question)
     nums = numbers_in(final_text)
-    unsupported = [s for s, x, d in nums if not is_supported(x, d, traced)]
+    unsupported = [(s, x, d) for s, x, d in nums if not is_supported(x, d, traced)]
+    out = {"derivable": [], "unattributable": [], "unexplained": []}
+    if unsupported:
+        vals = one_step_values(traced)
+        rng = np.random.default_rng(seed)
+        for s, x, d in unsupported:
+            if not _in_sorted(x, d, vals):
+                out["unexplained"].append(s)
+                continue
+            mag = np.floor(np.log10(abs(x))) if x else -d
+            r = np.round(rng.uniform(10 ** mag, 10 ** (mag + 1), chance_samples), max(d, 0))
+            chance = float(np.mean([_in_sorted(v, d, vals) for v in r]))
+            out["derivable" if chance <= max_chance else "unattributable"].append(s)
     return {"n_numbers": len(nums), "n_unsupported": len(unsupported),
-            "unsupported": unsupported}
+            "unsupported": [s for s, _, _ in unsupported],
+            **{f"n_{k}": len(v) for k, v in out.items()}, **out}
 
 
 def score_run(q: dict, log: dict) -> dict:
@@ -284,6 +342,13 @@ def summarize(scores: pd.DataFrame, questions: list[dict], prices: dict | None =
             "per_question_rate_ci95": _boot_ci(
                 scores.assign(u=scores.grounding_n_unsupported > 0)
                 .groupby("question_id").u.mean()),
+            **({"unsupported_derivable_one_step": int(scores.grounding_n_derivable.sum()),
+                "unsupported_one_step_but_could_be_chance":
+                    int(scores.grounding_n_unattributable.sum()),
+                "unsupported_unexplained": int(scores.grounding_n_unexplained.sum()),
+                "runs_with_any_unexplained_number":
+                    round(float((scores.grounding_n_unexplained > 0).mean()), 4)}
+               if "grounding_n_derivable" in scores else {}),
         },
         "paraphrase_pairs": [
             {"question_id": p.paraphrase_of,

@@ -4,7 +4,21 @@
 
 Data: [Orion-CRC](https://zenodo.org/records/7637988) (Lin et al., *Nature Cancer* 2023): same-section H&E + 19-plex immunofluorescence in colorectal cancer.
 
-> 🚧 Work in progress. W1 (reference pipeline, including the comparison with Lin et al. 2023), W2 (agent) and W3 (evaluation, first run) are done. See [DESIGN.md](DESIGN.md).
+## Headline results
+
+| | Standard set ([v1](eval/results/agent/v1/summary.json)) | Hard set ([hard-v1](eval/results/agent/hard-v1/summary.json)) |
+|---|---|---|
+| Items (answerable + should-decline) | 30 (24 + 6) | 29 (19 + 10) |
+| Runs (k = 5 per item) | 150 | 145 |
+| Answerable runs correct | 120 / 120 | 95 / 95 |
+| Should-decline runs declined | 30 / 30 | 50 / 50 |
+| Runs stating a number no tool produced | 4 / 150 (2.7%) | 21 / 145 (14.5%) |
+| …of which not explainable as one arithmetic step on tool outputs | 0 | 0 |
+| Median time per run · tool calls | 8.2 s · 2.7 | 9.8 s · 3.2 |
+
+Claude Opus 5.5 with nine MCP analysis tools answered every question in both sets correctly and declined every question the data or tools can't answer, over 295 runs. The hard set (pooling across slides, multi-step lookups, unit conversion, false premises, plausible questions just outside the tools) did not lower accuracy. It did raise how often the agent states numbers it computed in its head: correct sums of cell counts and percentage changes, which the system prompt asks it to compute with the `calculate` tool. Read these as results for *this* tool design: precomputed analyses, error messages that list valid options, and a `dataset_info` tool that states the data's limits. With 43 answerable items and no failures, the per-item failure rate is still consistent with anything up to about 7% (rule of three, 3/43).
+
+The analysis behind the answers is a reference pipeline over 4.83M cells from three slides, and its main uncertainty is gating: depending on the rule, immune cell-type fractions change 0.4–1.7×, and positive fractions for dim immune markers 2–5×, which also decides where these slides fall against the original paper's numbers (below).
 
 ## Reference pipeline (W1)
 
@@ -54,29 +68,57 @@ Known limitations:
 
 ## Agent evaluation (W2/W3)
 
-The agent is Claude Opus 5.5 (`claude-opus-5-5`, effort `medium`), run through headless Claude Code with only nine MCP analysis tools ([`tools.py`](src/orion_agent/tools.py)): no shell, no file access, no web. It answers each question in prose and ends with a JSON answer. Settings are in [`configs/agent.yaml`](configs/agent.yaml); the system prompt is [`configs/agent_system_prompt.md`](configs/agent_system_prompt.md).
+The agent is Claude Opus 5.5 (`claude-opus-5-5`, effort `medium`), run through headless Claude Code with only nine MCP analysis tools ([`tools.py`](src/orion_agent/tools.py)): no shell, no file access, no web. It answers each question in prose and ends with a JSON answer. Settings are in [`configs/agent.yaml`](configs/agent.yaml); the system prompt is [`configs/agent_system_prompt.md`](configs/agent_system_prompt.md). Each question is asked k = 5 times in fresh sessions.
 
-**Question set** ([`eval/questions.yaml`](eval/questions.yaml), built by [`scripts/build_questions.py`](scripts/build_questions.py)): 24 questions plus 6 paraphrases, 30 items in all.
-- 19 answerable questions cover composition, infiltration, enrichment, niches, marker positivity and gating. Their reference answers are computed from the pipeline's outputs directly, not through the agent's tools.
-- 5 questions should be declined because the data can't answer them (Treg fraction, tumor vs normal, survival, a slide that isn't loaded, H&E morphology).
-- Each answerable question is tagged by whether its answer survives the two alternative gating rules ([`scripts/gating_sensitivity_spatial.py`](scripts/gating_sensitivity_spatial.py)): 7 gating-robust, 10 gating-sensitive, 2 not assessed (originals only).
+**Scoring** ([`evaluation.py`](src/orion_agent/evaluation.py)). Reference answers are computed from the pipeline's outputs directly, not through the agent's tools ([`scripts/build_questions.py`](scripts/build_questions.py)). Numbers must fall within a stated tolerance; choices, rankings and sets must match exactly. A decline counts as correct only for questions that should be declined. Intervals are bootstrap 95% CIs over questions, since repeated runs of one question aren't independent.
 
-**Scoring** ([`evaluation.py`](src/orion_agent/evaluation.py)): numbers within a stated tolerance, choices, rankings and sets exactly. Grounding: every number in the reply must match a tool output, tool input or the question at the precision written (×100 for percentages allowed; integers 0–10 and ordinals are skipped). Intervals are bootstrap 95% CIs over questions, because repeated runs of one question aren't independent.
+**Grounding.** Every number in a reply must match a tool output, tool input or the question at the precision written (×100 for percentages; integers 0–10 and ordinals skipped). Numbers that don't match are split three ways:
+- *derivable:* one arithmetic step from traced values (a sum, difference, product or ratio of two, or a sum of three counts), and specific enough that a random number of the same size and precision would match less than 10% of the time;
+- *one step away but could be chance:* the same match, but random numbers often match too ("about 120×", "15% shorter", or a 5-digit sum when the run has many counts on hand);
+- *unexplained:* no such match. This is the class that would indicate a made-up number.
 
-![Per-question accuracy and grounding](eval/results/agent/v1/figures/per_question.png)
+### Standard set (v1)
+[`eval/questions.yaml`](eval/questions.yaml): 19 answerable questions on composition, infiltration, enrichment, niches, marker positivity and gating; 5 questions the data can't answer (Treg fraction, tumor vs normal, survival, a slide that isn't loaded, H&E morphology); 6 paraphrases. Answerable questions are tagged by whether their answer survives the two alternative gating rules ([`scripts/gating_sensitivity_spatial.py`](scripts/gating_sensitivity_spatial.py)): 7 gating-robust, 10 gating-sensitive, 2 not assessed.
 
-**Results** (run `v1`, k = 5 runs per item, 150 runs; [`summary.json`](eval/results/agent/v1/summary.json), per-run [`scores.csv`](eval/results/agent/v1/scores.csv)):
-- **Every run was scored correct.** 120/120 answerable runs and 30/30 decline runs, with no wrong declines, no missing answers and no tool errors. Accuracy is 1.0 in every gating group (robust n = 7, sensitive n = 10). Answers were identical across the 5 repeats for 23 of 24 answerable items; the exception gave 0.008 in four runs and 0.007986 in one, both within tolerance.
-- **The question set is too easy to separate anything.** A ceiling result says the agent can look up and report these values reliably. It does not show the gating-robust/sensitive split matters to the agent, and the bootstrap CIs collapse to [1.0, 1.0] when nothing fails. With 24 answerable items all correct, the data are still consistent with an item-level failure rate of up to about 12% (rule of three, 3/24). A harder set is the next step: multi-step questions, questions needing `calculate`, and ambiguous wording.
-- **Grounding:** 4 of 1,253 numbers in replies (0.3%) didn't match a tool output, in 4 of 150 runs (2.7%; per-question 95% CI 0–6.7%). All four were mental arithmetic, correct to the precision given: "about 120 times more pairs than expected" (2^6.93 ≈ 122) in two runs, and "CD8 and CD4 T cells are only 0.05 apart" (1.458 − 1.407 = 0.051) in two runs. The system prompt asks for `calculate` in such cases; 12 runs used it.
-- **Declines:** all 30 decline runs gave a reason from the dataset's documented limitations, after one tool call (`dataset_info`).
-- **Gating caveats:** 31 runs called `gating_sensitivity` unprompted and reported the range under other rules.
-- **Cost:** median 8.2 s and 2.7 tool calls per run. On a Claude Max plan the runs are not billed separately; at API list prices the same tokens would cost about $4.19 in all ($0.028 per run).
+![Per-question accuracy and grounding, standard set](eval/results/agent/v1/figures/per_question.png)
 
-Limitations of this evaluation:
-- One model at one effort level, and one question set written by the same person who built the tools.
-- Claude Code adds its own harness context to the system prompt, so the agent doesn't see only ours (see [DESIGN.md](DESIGN.md)).
-- The grounding check matches values, not meaning: a correct number quoted in the wrong context would pass.
+Results (150 runs; [`summary.json`](eval/results/agent/v1/summary.json), per-run [`scores.csv`](eval/results/agent/v1/scores.csv)):
+- **All 150 runs correct**, with no wrong declines, missing answers or tool errors. Answers were identical across the 5 repeats for 23 of 24 answerable items; the exception gave 0.008 four times and 0.007986 once, both within tolerance.
+- **The gating tags made no difference** because nothing failed: accuracy is 1.0 for gating-robust (n = 7) and gating-sensitive (n = 10) questions alike.
+- **Grounding:** 4 of 1,253 numbers (0.3%) were untraced, in 4 runs. All four are in the "could be chance" class; read in context, they are correct mental arithmetic ("about 120 times more pairs than expected" for 2^6.93 ≈ 122; "only 0.05 apart" for 1.458 − 1.407).
+- **Unprompted caveats:** 31 runs called `gating_sensitivity` without being asked and reported the range under other rules. All 30 decline runs cited a limitation from `dataset_info`.
+
+### Hard set (hard-v1)
+[`eval/questions_hard.yaml`](eval/questions_hard.yaml), built with `--set hard`: 17 answerable questions and 8 that should be declined, plus 4 paraphrases. A test ([`test_questions_hard_solvable.py`](tests/test_questions_hard_solvable.py)) checks that every answerable reference can be reached through the tools at the precision they round to.
+
+| Category | What makes it hard | Items |
+|---|---|---|
+| Pooling | combining slides needs per-slide counts; averaging the per-slide fractions gives 0.31 instead of 0.36 | 3 |
+| Multi-step | find a slide by one criterion, then answer about it; compare 4 cell types; percentage points | 4 |
+| Units and complements | 0.015 mm; "more than 100 µm away" | 2 |
+| Regions | cells per mm² in a box; which of four tiles | 2 |
+| False premise | the question asserts the opposite of the data | 2 |
+| Gating-aware, enrichment, niches | rule-by-rule comparisons; signs across slides; niches by top cell type | 4 |
+| Beyond the tools (should decline) | mean instead of median, a pooled median, distance to macrophages, PD-1 within CD8 T cells, a 50 µm radius, the invasive margin, regional distance, regional marker positivity | 8 |
+
+![Per-question accuracy and grounding, hard set](eval/results/agent/hard-v1/figures/per_question.png)
+
+Results (145 runs; [`summary.json`](eval/results/agent/hard-v1/summary.json), per-run [`scores.csv`](eval/results/agent/hard-v1/scores.csv)):
+- **All 145 runs correct:** 95/95 answerable runs and 50/50 declines. On the 4 paraphrase pairs, accuracy was 1.0 for both versions.
+- **The pooling trap didn't catch it:** all 10 pooled runs weighted by cell count.
+- **False premises:** all 10 runs gave the correct value and said explicitly that the question's claim was wrong ("CD8 T cells are depleted, not enriched", "CRC03 has the lowest fraction").
+- **Tool-limit declines:** the agent declined rather than substituting a nearby quantity (the median for the mean, distance to epithelium for the invasive margin). In the pooled-median question it explained why per-slide medians can't be combined.
+- **Grounding is where the hard set shows up:** 31 of 1,855 numbers (1.7%) were untraced, in 21 of 145 runs (14.5%; per-question 95% CI 4–28%). 11 are derivable (totals of cell counts: 230,155 T cells, 394,636 immune cells), 20 are one step away but could be chance (for example "CRC01 has about 64% of the cells", 37,186/58,471 = 63.6%), and none are unexplained. The agent used `calculate` in 55 runs but often stated the intermediate totals without it.
+- **Tool errors:** 4 of 457 tool calls failed (asking for `slide="all"` where only per-slide values exist; a list passed to `calculate`). The agent recovered from each.
+- **Cost:** median 9.8 s and 3.2 tool calls per run. Not billed separately on a Claude Max plan; at API list prices about $4.40 ($0.030 per run).
+- **Revised after the pilot:** one false-premise item first asked "CRC03 has the highest fraction... what is *that* fraction?" A pilot run answered with the true highest fraction (CRC01's) and said so. That's a fair reading, so the item was reworded to ask for CRC03's fraction before the full run. The pilot isn't counted.
+
+### Limitations of the evaluation
+- **Ceiling.** Both sets are at 100%, so they don't measure a failure rate, only bound it (≤ ~7% per item). Questions are short and single-turn; open-ended analysis requests and multi-turn follow-ups aren't tested.
+- One model at one effort level. A weaker model or lower effort level would show whether the harness can detect errors when they happen; that hasn't been run.
+- The questions were written by the person who built the tools, and the tools return precomputed results with explicit limitations, which makes them easy to use well.
+- Claude Code adds its own harness context to the system prompt, so the agent doesn't see only ours ([DESIGN.md](DESIGN.md)).
+- Grounding matches values, not meaning: a correct number quoted in the wrong context would pass.
 
 ## Quickstart
 ```bash
@@ -87,10 +129,15 @@ uv run python scripts/run_reference.py         # ~20 min, peak RAM ~15 GB (4.9M 
 uv run python scripts/gate_stability.py        # gate refits on independent subsamples
 uv run python scripts/gating_sensitivity_spatial.py  # ~25 min, distances/enrichment under alternative gates
 uv run python scripts/build_questions.py       # eval/questions.yaml with reference answers
+uv run python scripts/build_questions.py --set hard   # eval/questions_hard.yaml
 uv run python eval/run_eval.py --tag v1 --k 5  # 150 agent runs, ~11 min; needs a signed-in `claude` CLI
+uv run python eval/run_eval.py --tag hard-v1 --k 5 --questions eval/questions_hard.yaml   # ~13 min
 uv run python eval/plot_eval.py --tag v1
+uv run python eval/plot_eval.py --tag hard-v1 --group-by category
 ```
 `runtime: sdk` in `configs/agent.yaml` runs the agent through the Anthropic SDK instead, billed to API credits (`ant auth login` or `ANTHROPIC_API_KEY`).
 
-## License
-Code: MIT. Data: see the Orion-CRC record for its licence and citation.
+## Citation and license
+Data: Lin, J.-R., Chen, Y.-A., Campton, D. *et al.* High-plex immunofluorescence imaging and traditional histology of the same tissue section for discovering image-based biomarkers. *Nature Cancer* 4, 1036–1052 (2023). https://doi.org/10.1038/s43018-023-00576-1. See the [Orion-CRC record](https://zenodo.org/records/7637988) for the data licence.
+
+Code: MIT ([LICENSE](LICENSE)).

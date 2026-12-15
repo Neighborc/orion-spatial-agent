@@ -85,7 +85,11 @@
     "per_question_rate_ci95": [
       0.0,
       0.0667
-    ]
+    ],
+    "unsupported_derivable_one_step": 0,
+    "unsupported_one_step_but_could_be_chance": 4,
+    "unsupported_unexplained": 0,
+    "runs_with_any_unexplained_number": 0.0
   },
   "paraphrase_pairs": [
     {

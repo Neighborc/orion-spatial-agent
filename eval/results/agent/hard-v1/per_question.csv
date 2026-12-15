@@ -1,0 +1,30 @@
+question_id,category,gating,paraphrase_of,expect_decline,n_runs,accuracy,modal_answer_share,outcomes,value_min,value_max,value_sd,reference,runs_with_unsupported_numbers,mean_tool_calls
+h_decline_cd8_macro_dist,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+h_decline_cd8_pd1__para,tool_limit,not_applicable,h_decline_cd8_pd1,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+h_decline_cd8_pd1,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+h_decline_invasive_margin,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+h_decline_ki67_region,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.2000
+h_decline_mean_dist__para,tool_limit,not_applicable,h_decline_mean_dist,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.8000
+h_decline_mean_dist,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,2.0000
+h_decline_pooled_median,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,4.4000
+h_decline_radius50,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.0000
+h_decline_region_dist,tool_limit,not_applicable,,True,5,1.0000,1.0000,"{""correct_decline"": 5}",,,,null,0,1.4000
+h_enr_cd8_endo_pos,enrichment,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"[""CRC02"", ""CRC03""]",0,4.0000
+h_gating_cd8_dist_fold_crc03,gating,not_assessed,,False,5,1.0000,0.6000,"{""correct"": 5}",0.8470,0.8472,0.0001,0.8466593323928003,5,2.0000
+h_gating_cd8_top_rules,gating,not_assessed,,False,5,1.0000,1.0000,"{""correct"": 5}",3.0000,3.0000,0.0000,3,0,3.0000
+h_hop_closest_type_crc01,multi_hop,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""CD8 T cell""",0,5.2000
+h_hop_gap_slide,multi_hop,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""CRC03""",0,10.8000
+h_hop_low_macro_cd8_within,multi_hop,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.1858,0.1858,0.0000,0.1857606882626635,0,7.2000
+h_immune_total_crc03,pooling,sensitive,,False,5,1.0000,0.6000,"{""correct"": 5}",0.1974,0.1974,0.0000,0.1974,5,3.0000
+h_niche_epi_top_crc01,niches,not_assessed,,False,5,1.0000,1.0000,"{""correct"": 5}",0.6390,0.6390,0.0000,0.6390600000000001,0,2.2000
+h_pool_cd8_of_t,pooling,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.2541,0.2541,0.0000,0.25405053116378096,3,3.0000
+h_pool_cd8_within20__para,pooling,sensitive,h_pool_cd8_within20,False,5,1.0000,1.0000,"{""correct"": 5}",0.3578,0.3578,0.0000,0.3577499957243762,5,5.0000
+h_pool_cd8_within20,pooling,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.3578,0.3578,0.0000,0.3577499957243762,3,5.0000
+h_pp_diff_within20,multi_hop,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",23.5600,23.5600,0.0000,23.560756860820188,0,4.0000
+h_premise_cd8_epi_crc03,false_premise,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",-3.1000,-3.1000,0.0000,-3.0975,0,2.0000
+h_premise_cd8_max_crc03,false_premise,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.0057,0.0057,0.0000,0.0057,0,4.0000
+h_region_density__para,region,sensitive,h_region_density,False,5,1.0000,1.0000,"{""correct"": 5}",67.5000,67.5000,0.0000,67.5,0,3.0000
+h_region_density,region,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",67.5000,67.5000,0.0000,67.5,0,3.0000
+h_region_tiles,region,robust,,False,5,1.0000,1.0000,"{""correct"": 5}",,,,"""x 10000-12000, y 8000-10000""",0,5.0000
+h_unit_b_far_crc02,units,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.2992,0.2992,0.0000,0.29919962335216577,0,3.0000
+h_unit_macro_15um_crc03,units,sensitive,,False,5,1.0000,1.0000,"{""correct"": 5}",0.2165,0.2165,0.0000,0.2165398101428205,0,1.2000

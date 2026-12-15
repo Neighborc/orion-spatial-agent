@@ -90,3 +90,19 @@ def test_magnitude_suffixes_scale_value_and_precision():
 def test_ordinals_are_not_claims():
     assert [x for x, _, _ in numbers_in("the 25th to 75th percentile, 1st and 2nd slides")] == []
     assert [x for x, _, _ in numbers_in("27.7 to 189.5 µm (25th-75th)")] == ["27.7", "189.5"]
+
+
+def test_unsupported_numbers_split_into_derivable_and_unexplained():
+    tools = [{"name": "x", "is_error": False, "input": {},
+              "output": json.dumps({"a": {"n": 37186}, "b": {"n": 9894}, "c": {"n": 11391},
+                                    "med_used": 77.9, "med_alt": 66.0})}]
+    g = grounding("58,471 cells in all; the median is 15% shorter; and 12,345 others.", tools,
+                  "q")
+    assert g["derivable"] == ["58,471"] and g["unexplained"] == ["12,345"]
+    assert g["unattributable"] == ["15"]     # two digits: too coarse to attribute
+
+
+def test_numbers_in_json_keys_are_traced():
+    tools = [{"name": "x", "is_error": False, "input": {},
+              "output": json.dumps({"fraction_within_20um": 0.22})}]
+    assert grounding("0.22 are within 20 µm", tools, "q")["n_unsupported"] == 0

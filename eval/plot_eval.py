@@ -5,7 +5,10 @@
 Reads eval/results/agent/<tag>/per_question.csv, writes figures/per_question.png next to it.
 Left: share of the k runs answered correctly (declining counts as correct only for unanswerable
 questions). Right: share of runs whose reply states a number no tool output supports. Rows are
-grouped by gating tag; paraphrases sit under their original question.
+grouped by gating tag (default) or by question category (`--group-by category`, for the hard
+set); paraphrases sit under their original question.
+
+    uv run python eval/plot_eval.py --tag hard-v1 --group-by category
 """
 
 from __future__ import annotations
@@ -22,21 +25,31 @@ from orion_agent.config import REPO_ROOT  # noqa: E402
 
 BLUE, ORANGE = "#257de0", "#f47230"            # palette slots 1-2 (validated, light mode)
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
-GROUPS = [("robust", "Gating-robust"), ("sensitive", "Gating-sensitive"),
-          ("not_assessed", "Gating not assessed"), ("not_applicable", "Unanswerable: should decline")]
+GROUPS = {"gating": [("robust", "Gating-robust"), ("sensitive", "Gating-sensitive"),
+                     ("not_assessed", "Gating not assessed"),
+                     ("not_applicable", "Unanswerable: should decline")],
+          "category": [("pooling", "Pooling across slides"), ("multi_hop", "Multi-step"),
+                       ("units", "Units and complements"), ("region", "Regions"),
+                       ("false_premise", "False premise"), ("enrichment", "Enrichment"),
+                       ("gating", "Gating-aware"), ("niches", "Niches"),
+                       ("tool_limit", "Beyond the tools: should decline")]}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--group-by", choices=list(GROUPS), default="gating")
     args = ap.parse_args()
     res = REPO_ROOT / "eval" / "results" / "agent" / args.tag
     pq = pd.read_csv(res / "per_question.csv")
     pq["unsupported_share"] = pq.runs_with_unsupported_numbers / pq.n_runs
 
     rows, labels, heads = [], [], []
-    for tag, title in GROUPS:
-        g = pq[pq.gating == tag]
+    col_group = args.group_by
+    if col_group == "category" and "category" not in pq:
+        raise SystemExit("per_question.csv has no category column")
+    for tag, title in GROUPS[col_group]:
+        g = pq[pq[col_group] == tag]
         if g.empty:
             continue
         heads.append((len(rows), f"{title} (n = {int(g.paraphrase_of.isna().sum())})"))
