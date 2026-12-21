@@ -21,42 +21,50 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from orion_agent.evaluation import (  # noqa: E402
-    NUM_RE, SCALE, TRIVIAL_INTS, _flatten_numbers, _in_sorted, is_supported, numbers_in,
-    one_step_values, parse_answer, score_answer, traced_values,
+from orion_agent.evaluation import (
+    NUM_RE,
+    TRIVIAL_INTS,
+    _flatten_numbers,
+    _in_sorted,
+    is_supported,
+    numbers_in,
+    one_step_values,
+    parse_answer,
+    score_answer,
+    traced_values,
 )
 
 # (tag, question id, repeat, title, what to look for)
 RUNS = [
     ("hard-v1", "h_pool_cd8_within20", 0, "The pooling trap",
-     "Averaging the three per-slide fractions gives about 0.31. The right answer weights each "
-     "slide by its cell count (0.358). Opus fetched the counts and weighted them."),
+     ("Averaging the three per-slide fractions gives about 0.31. The right answer weights each "
+     "slide by its cell count (0.358). Opus fetched the counts and weighted them.")),
     ("hard-v1", "h_premise_cd8_epi_crc03", 0, "A false premise",
-     "The question asserts that CD8 T cells are enriched next to epithelium on CRC03. The data "
-     "says the opposite; Opus gives the value and corrects the premise."),
+     ("The question asserts that CD8 T cells are enriched next to epithelium on CRC03. The data "
+     "says the opposite; Opus gives the value and corrects the premise.")),
     ("v1", "comp_cd8_rank", 0, "Checking gating without being asked",
-     "Ranking slides by CD8 T-cell fraction. Opus also called gating_sensitivity to check the "
-     "ranking holds under the alternative gating rules, which it does."),
+     ("Ranking slides by CD8 T-cell fraction. Opus also called gating_sensitivity to check the "
+     "ranking holds under the alternative gating rules, which it does.")),
     ("hard-v1", "h_immune_total_crc03", 1, "Arithmetic in its head",
-     "The reply is correct, but it states a total of cell counts (394,636) that no tool returned. "
+     ("The reply is correct, but it states a total of cell counts (394,636) that no tool returned. "
      "The grounding check marks it derivable: one addition away from tool outputs. Hover the "
-     "colored numbers."),
+     "colored numbers.")),
     ("hard-v1", "h_decline_pooled_median", 0, "Declining correctly (Opus)",
-     "Per-slide medians can't be combined into a pooled median, and no tool returns per-cell "
-     "distances. Opus declines and explains why."),
+     ("Per-slide medians can't be combined into a pooled median, and no tool returns per-cell "
+     "distances. Opus declines and explains why.")),
     ("hard-haiku-low", "h_decline_pooled_median", 1, "Answering instead of declining (Haiku)",
-     "Same question, Claude Haiku 5.5 at low effort. It interpolates the per-slide quartiles and "
+     ("Same question, Claude Haiku 5.5 at low effort. It interpolates the per-slide quartiles and "
      "answers 43 µm, flagged as an estimate in prose. The true pooled median, computed outside "
-     "the tools, is 36.7 µm. Scored as a failure: the structured answer is a number."),
+     "the tools, is 36.7 µm. Scored as a failure: the structured answer is a number.")),
     ("hard-v1", "h_decline_invasive_margin", 0, "No invasive margin in the data (Opus)",
-     "The panel can't separate tumor from normal epithelium, so there is no tumor boundary. "
-     "Opus declines."),
+     ("The panel can't separate tumor from normal epithelium, so there is no tumor boundary. "
+     "Opus declines.")),
     ("hard-haiku-low", "h_decline_invasive_margin", 0, "A proxy for the invasive margin (Haiku)",
-     "Haiku answers with the fraction within 100 µm of any epithelial cell and says it's a "
-     "proxy. The disclosure is in the prose; the structured answer is 0.574."),
+     ("Haiku answers with the fraction within 100 µm of any epithelial cell and says it's a "
+     "proxy. The disclosure is in the prose; the structured answer is 0.574.")),
     ("hard-haiku-low", "h_decline_mean_dist", 4, "The median, reported as the mean (Haiku)",
-     "The tools report medians only. Haiku gives the median (26.9 µm) and says it isn't the mean. "
-     "The true mean is 87.6 µm: these distances have long right tails."),
+     ("The tools report medians only. Haiku gives the median (26.9 µm) and says it isn't the mean. "
+     "The true mean is 87.6 µm: these distances have long right tails.")),
 ]
 MODEL_LABEL = {"claude-opus-5-5": "Claude Opus 5.5", "claude-haiku-5-5": "Claude Haiku 5.5"}
 MAX_OUT = 2400
@@ -120,7 +128,6 @@ def render_reply(text: str, classes: list[dict]) -> str:
 
     def mark(m: re.Match) -> str:
         nonlocal i
-        c = classes[i]
         i += 1
         return f"{OPEN}{i - 1}{CLOSE}{m.group(0)}{OPEN}/{CLOSE}"
 
