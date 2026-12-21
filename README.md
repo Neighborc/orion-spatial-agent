@@ -2,7 +2,7 @@
 
 **Can an LLM agent be trusted to run a spatial tissue analysis?** This project gives an agent a spatial single-cell analysis pipeline for multiplex tissue imaging, exposed as MCP tools, and then measures its answers: correctness against a deterministic reference pipeline, run-to-run variance, and how often it states numbers no tool produced.
 
-**Demo:** [replay real agent runs](https://chrisneighbor.dev/demos/orion-spatial-agent/), step by step, with each number in the replies marked by the grounding check. **Write-up:** [Checking every number an LLM agent says about tissue](https://chrisneighbor.dev/writing/orion-spatial-agent.html).
+**Demo:** [replay real agent runs](https://chrisneighbor.dev/demos/orion-spatial-agent/index.html), step by step, with each number in the replies marked by the grounding check. **Write-up:** [Checking every number an LLM agent says about tissue](https://chrisneighbor.dev/writing/orion-spatial-agent.html).
 
 Data: [Orion-CRC](https://zenodo.org/records/7637988) (Lin et al., *Nature Cancer* 2023): same-section H&E + 19-plex immunofluorescence in colorectal cancer.
 

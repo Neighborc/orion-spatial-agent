@@ -6,7 +6,7 @@
 
 Agentic AI for biology is easy to demo and hard to trust. A chat transcript where an agent loads a dataset, calls a few functions and writes a confident paragraph about T-cell infiltration looks like analysis. Whether it *is* analysis depends on questions a demo doesn't answer. Was the number right? Would it say the same thing on a second run? Did it compute that figure, or produce something plausible? And when the tools can't answer the question, does it say so, or answer a slightly different question without telling you?
 
-This project is an attempt to answer those questions on real data, with statistics a computational pathologist wouldn't wave away. The code, results files and figures are all in the [repository](https://github.com/Neighborc/orion-spatial-agent); every number below comes from a file there. You can also [replay real agent runs](https://chrisneighbor.dev/demos/orion-spatial-agent/) step by step, with every number in each reply marked by what the grounding check found.
+This project is an attempt to answer those questions on real data, with statistics a computational pathologist wouldn't wave away. The code, results files and figures are all in the [repository](https://github.com/Neighborc/orion-spatial-agent); every number below comes from a file there. You can also [replay real agent runs](https://chrisneighbor.dev/demos/orion-spatial-agent/index.html) step by step, with every number in each reply marked by what the grounding check found.
 
 ## The data and the reference pipeline
 
