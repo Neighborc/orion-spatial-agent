@@ -1,0 +1,25 @@
+# Comparison config: a smaller model at low effort, to check that the harness detects errors.
+# Identical to agent.yaml except model and effort.
+# Agent configuration. Every setting that can change an answer is here and is copied into each
+# run's log and into the eval manifest.
+
+# claude_code: headless Claude Code (`claude -p`) on the signed-in plan (Max), see
+#   src/orion_agent/agent_cc.py. sdk: the Anthropic SDK loop, billed to API credits.
+runtime: claude_code
+claude_cli: claude
+model: claude-haiku-5-5
+# Effort set explicitly (low) for this comparison.
+effort: low
+max_tokens: 16000          # SDK runtime only
+max_tool_rounds: 15        # model turns per question (--max-turns); hitting it = no answer
+# SDK runtime only. Server-side refusal fallback: if Opus 5.5 declines a request, the API re-runs it on a fallback
+# model inside the same call. Every run logs which model(s) served it, so fallback runs can be
+# reported or excluded.
+fallbacks: default
+fallback_beta: server-side-fallback-2026-07-01
+system_prompt: configs/agent_system_prompt.md
+# MCP server, launched once per run with the current Python interpreter.
+mcp_server_module: orion_agent.mcp_server
+# SDK runtime only: USD per million tokens, for the cost estimate in eval manifests (Claude API list prices for
+# claude-opus-5-5 as of 2026-11-03; cache writes are 5-minute TTL). Re-check before quoting.
+price_per_mtok: {input: 4.00, output: 20.00, cache_read: 0.20, cache_write: 5.00}
