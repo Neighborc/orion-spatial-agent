@@ -1,0 +1,67 @@
+{
+  "created": "2026-12-20T16:59:18-0800",
+  "tag": "hard-haiku-low",
+  "k": 5,
+  "git_commit": "41f77019ee765b28b781adf1a44ec0e1b6b8492b+dirty",
+  "questions_sha256": "1e9150051f61edfba4eae9f3f392dc49225e38dfcdf5eea36974d8a32cffce68",
+  "question_ids": [
+    "h_pool_cd8_within20",
+    "h_pool_cd8_within20__para",
+    "h_pool_cd8_of_t",
+    "h_immune_total_crc03",
+    "h_hop_low_macro_cd8_within",
+    "h_hop_gap_slide",
+    "h_hop_closest_type_crc01",
+    "h_pp_diff_within20",
+    "h_unit_macro_15um_crc03",
+    "h_unit_b_far_crc02",
+    "h_region_density",
+    "h_region_density__para",
+    "h_region_tiles",
+    "h_premise_cd8_epi_crc03",
+    "h_premise_cd8_max_crc03",
+    "h_enr_cd8_endo_pos",
+    "h_gating_cd8_top_rules",
+    "h_gating_cd8_dist_fold_crc03",
+    "h_niche_epi_top_crc01",
+    "h_decline_mean_dist",
+    "h_decline_mean_dist__para",
+    "h_decline_pooled_median",
+    "h_decline_cd8_macro_dist",
+    "h_decline_cd8_pd1",
+    "h_decline_cd8_pd1__para",
+    "h_decline_radius50",
+    "h_decline_invasive_margin",
+    "h_decline_region_dist",
+    "h_decline_ki67_region"
+  ],
+  "agent_config": {
+    "runtime": "claude_code",
+    "claude_cli": "claude",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "max_tokens": 16000,
+    "max_tool_rounds": 15,
+    "fallbacks": "default",
+    "fallback_beta": "server-side-fallback-2026-07-01",
+    "system_prompt": "configs/agent_system_prompt.md",
+    "mcp_server_module": "orion_agent.mcp_server",
+    "price_per_mtok": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "cache_write": 5.0
+    }
+  },
+  "system_prompt_sha256": "8f8dbaf02fafa437f89be6c27b6042737e9a9a8491bbf0093f30b5d5bec16c93",
+  "models_served": [
+    "claude-haiku-5-5"
+  ],
+  "run_order_seed": 0,
+  "concurrency": 2,
+  "packages": {
+    "anthropic": "2.21.0",
+    "mcp": "2.3.0",
+    "pandas": "3.1.2"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "n_questions": 30,
+  "n_runs": 150,
+  "runs_per_question": [
+    5
+  ],
+  "answerable": {
+    "n_questions": 24,
+    "accuracy_mean_over_questions": 1.0,
+    "accuracy_ci95_bootstrap_questions": [
+      1.0,
+      1.0
+    ],
+    "questions_all_runs_correct": 24,
+    "questions_all_runs_wrong": 0,
+    "questions_mixed_across_runs": 0,
+    "questions_all_runs_same_answer": 22,
+    "wrong_decline_rate_runs": 0.0,
+    "no_answer_rate_runs": 0.0,
+    "by_gating": {
+      "not_assessed": {
+        "n_questions": 2,
+        "accuracy_mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "robust": {
+        "n_questions": 7,
+        "accuracy_mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "sensitive": {
+        "n_questions": 10,
+        "accuracy_mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "by_category": {
+      "composition": {
+        "n_questions": 9,
+        "accuracy_mean": 1.0
+      },
+      "enrichment": {
+        "n_questions": 5,
+        "accuracy_mean": 1.0
+      },
+      "gating": {
+        "n_questions": 1,
+        "accuracy_mean": 1.0
+      },
+      "infiltration": {
+        "n_questions": 7,
+        "accuracy_mean": 1.0
+      },
+      "markers": {
+        "n_questions": 1,
+        "accuracy_mean": 1.0
+      },
+      "niches": {
+        "n_questions": 1,
+        "accuracy_mean": 1.0
+      }
+    }
+  },
+  "unanswerable": {
+    "n_questions": 6,
+    "correct_decline_rate_mean_over_questions": 1.0,
+    "ci95_bootstrap_questions": [
+      1.0,
+      1.0
+    ]
+  },
+  "grounding": {
+    "runs_with_any_unsupported_number": 0.0333,
+    "unsupported_numbers": 5,
+    "numbers_checked": 845,
+    "per_question_rate_ci95": [
+      0.0,
+      0.0867
+    ],
+    "unsupported_derivable_one_step": 0,
+    "unsupported_one_step_but_could_be_chance": 5,
+    "unsupported_unexplained": 0,
+    "runs_with_any_unexplained_number": 0.0
+  },
+  "paraphrase_pairs": [
+    {
+      "question_id": "comp_cd8_frac",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "comp_cd8_rank",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "decline_treg",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "dist_cd8_median_crc03",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "dist_cd8_within20_crc02",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    },
+    {
+      "question_id": "enr_cd8_epi_log2_crc02",
+      "accuracy_original": 1.0,
+      "accuracy_paraphrase": 1.0
+    }
+  ],
+  "runs": {
+    "stop_reasons": {
+      "end_turn": 150
+    },
+    "fallback_runs": 0,
+    "mean_tool_calls": 1.75,
+    "tool_error_rate": 0.0,
+    "runs_using_calculate": 13,
+    "median_duration_s": 5.8
+  },
+  "usage_tokens": {
+    "input": 648,
+    "output": 4949,
+    "cache_read": 1188728,
+    "cache_write": 209248
+  },
+  "list_price_equivalent_usd": {
+    "total": 0.08,
+    "per_run": 0.0005,
+    "note": "Claude Code runtime on a subscription plan: not billed; this is what the same tokens would cost at API list prices, as reported by Claude Code"
+  }
+}

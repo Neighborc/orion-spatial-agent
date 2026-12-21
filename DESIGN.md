@@ -1,5 +1,5 @@
 # DESIGN: orion-spatial-agent
-*Created 2026-12-08. Status (2026-12-14): W1, W2 and W3 done: reference pipeline, comparison with Lin et al. 2023, agent, standard and hard question sets evaluated at k = 5 (README). Open: blog post; an evaluation with a weaker model or lower effort to show the harness detects errors.*
+*Created 2026-12-08. Status (2026-12-20): W1, W2 and W3 done: reference pipeline, comparison with Lin et al. 2023, agent, standard and hard question sets evaluated at k = 5 with Claude Opus 5.5 and, as a sensitivity check, Claude Haiku 5.5 at low effort (README); blog post in `blog/`.*
 
 ## One line
 An MCP server that exposes a spatial single-cell analysis pipeline for multiplex tissue imaging, an LLM agent that answers biological questions with it, and an **evaluation harness that measures whether the agent's answers can be trusted**: correctness against a reference pipeline, run-to-run variance, and unsupported-claim rate.
