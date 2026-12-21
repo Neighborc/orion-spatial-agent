@@ -2,6 +2,8 @@
 
 **Can an LLM agent be trusted to run a spatial tissue analysis?** This project gives an agent a spatial single-cell analysis pipeline for multiplex tissue imaging, exposed as MCP tools, and then measures its answers: correctness against a deterministic reference pipeline, run-to-run variance, and how often it states numbers no tool produced.
 
+**Demo:** [replay real agent runs](https://chrisneighbor.dev/demos/orion-spatial-agent/), step by step, with each number in the replies marked by the grounding check. **Write-up:** [Checking every number an LLM agent says about tissue](https://chrisneighbor.dev/writing/orion-spatial-agent.html).
+
 Data: [Orion-CRC](https://zenodo.org/records/7637988) (Lin et al., *Nature Cancer* 2023): same-section H&E + 19-plex immunofluorescence in colorectal cancer.
 
 ## Headline results
@@ -158,6 +160,8 @@ uv run python eval/plot_eval.py --tag hard-v1 --group-by category
 # smaller-model comparison (Haiku 5.5, effort low)
 uv run python eval/run_eval.py --tag hard-haiku-low --k 5 --questions eval/questions_hard.yaml --config configs/agent_haiku_low.yaml
 uv run python eval/plot_compare.py --tags hard-v1 hard-haiku-low --labels "Opus 5.5, medium" "Haiku 5.5, low" --out eval/results/agent/compare_hard.png
+# data for the website replay demo (reads the gitignored run logs)
+uv run --with markdown python scripts/export_demo_runs.py --out runs.js
 ```
 `runtime: sdk` in `configs/agent.yaml` runs the agent through the Anthropic SDK instead, billed to API credits (`ant auth login` or `ANTHROPIC_API_KEY`).
 
